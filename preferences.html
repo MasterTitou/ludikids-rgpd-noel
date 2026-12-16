@@ -663,6 +663,19 @@
         </div>
       </section>
 
+      <div class="rounded-2xl bg-pineLight/55 border border-emerald-200/90 p-4 sm:p-5 text-xs text-slate-700 leading-relaxed space-y-1.5">
+        <p>
+          <strong class="text-pineDeep">En résumé avant d’enregistrer :</strong> vos données sont traitées par <strong class="text-pineDeep">Ludikids SA</strong> (Liège) uniquement pour vous envoyer les rubriques cochées, sur la base de votre consentement.
+        </p>
+        <p>
+          Elles sont destinées à notre équipe communication et à notre prestataire européen d’envoi d’e-mails (sans jamais être transmises aux marques partenaires) et conservées pendant <strong class="text-pineDeep">12 mois</strong> après votre dernier contact actif.
+        </p>
+        <p>
+          Vous pouvez retirer votre consentement à tout moment ou exercer vos droits à <a href="mailto:privacy@ludikids.be" class="font-semibold text-pine underline underline-offset-2 hover:text-pineDeep">privacy@ludikids.be</a>.
+          <a href="#section-en-bref" class="inline-block ml-1 font-semibold text-berry underline underline-offset-2 hover:text-berryDark">Consulter le détail complet ci-dessous ↓</a>
+        </p>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 festive-card flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left space-y-1">
           <p id="liveSelectionSummary" class="text-xs sm:text-sm font-semibold text-pineDeep">
@@ -1506,7 +1519,7 @@
           optAge13.focus();
           showBanner(
             'error',
-            'Attestation d’âge requise (Art. 8 RGPD)',
+            'Attestation d’âge requise',
             'Veuillez certifier être âgé(e) d’au moins 13 ans avant de valider votre formulaire.'
           );
           return;
