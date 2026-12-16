@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Édition Noël — Préférences de communication &amp; RGPD — Ludikids SA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices : Fraunces (titres chaleureux d'atelier de jouets) + Inter (lisibilité optimale) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            snow: '#FAF8F4',
+            frost: '#EEF5FA',
+            parchment: '#F3EFE6',
+            pineDeep: '#0F291E',
+            pine: '#165B33',
+            pineLight: '#E8F5EE',
+            berry: '#B91C1C',
+            berryDark: '#991B1B',
+            berryLight: '#FEF2F2',
+            gold: '#C4841D',
+            goldBright: '#F59E0B',
+            goldSoft: '#FEF6E4',
+            slateDeep: '#1E293B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Ciel d'hiver doux vers parchemin chaud pour faire ressortir les flocons */
+    body {
+      background-color: #FAF8F4;
+      background-image:
+        linear-gradient(180deg, #E8F1F8 0%, #F5F6F3 260px, #FAF8F4 620px),
+        radial-gradient(circle at 10% 10%, rgba(22, 91, 51, 0.06) 0%, transparent 32%),
+        radial-gradient(circle at 90% 12%, rgba(185, 28, 28, 0.05) 0%, transparent 30%);
+    }
+
+    /* Ruban sucre d'orge festif discret tout en haut */
+    .candy-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #B91C1C 0px,
+        #B91C1C 10px,
+        #FAF8F4 10px,
+        #FAF8F4 18px,
+        #165B33 18px,
+        #165B33 28px,
+        #F59E0B 28px,
+        #F59E0B 34px
+      );
+    }
+
+    /* Focus clavier accessible */
+    input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid #165B33;
+      outline-offset: 2px;
+    }
+
+    /* Animation douce des ampoules de la guirlande */
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+      50% { opacity: 0.42; filter: drop-shadow(0 0 1px currentColor); }
+    }
+
+    .bulb {
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .bulb-delay-1 { animation-delay: 0.45s; }
+    .bulb-delay-2 { animation-delay: 1.05s; }
+    .bulb-delay-3 { animation-delay: 1.65s; }
+    .bulb-delay-4 { animation-delay: 2.2s; }
+
+    /* Pause propre des animations (utilisateur ou prefers-reduced-motion) */
+    body.animations-paused .bulb {
+      animation: none !important;
+      opacity: 0.85;
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb {
+        animation: none !important;
+      }
+    }
+
+    /* Checkboxes personnalisées aux couleurs sapin */
+    input[type="checkbox"].festive-check {
+      accent-color: #165B33;
+    }
+
+    /* Interrupteur (toggle switch) pour le centre de retrait granulaire */
+    .switch-track {
+      position: relative;
+      width: 2.75rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background-color: #CBD5E1;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 0.1875rem;
+      left: 0.1875rem;
+      width: 1.125rem;
+      height: 1.125rem;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+    input:checked + .switch-track {
+      background-color: #165B33;
+    }
+    input:checked + .switch-track .switch-thumb {
+      transform: translateX(1.25rem);
+    }
+
+    /* Badges pédagogiques (affichés uniquement en Mode Présentation RGPD) */
+    .rgpd-tag {
+      display: none;
+    }
+    body.rgpd-guide-on .rgpd-tag {
+      display: inline-flex;
+    }
+
+    /* Ombres douces et chaleureuses sur les cartes */
+    .festive-card {
+      box-shadow:
+        0 1px 2px rgba(15, 41, 30, 0.04),
+        0 10px 28px -12px rgba(15, 41, 30, 0.09);
+    }
+
+    /* Ciel étoilé dans le hero */
+    .hero-stars {
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 24%, rgba(254, 243, 199, 0.78), transparent),
+        radial-gradient(2px 2px at 32% 72%, rgba(254, 243, 199, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 56% 18%, rgba(255, 255, 255, 0.72), transparent),
+        radial-gradient(2px 2px at 78% 36%, rgba(254, 243, 199, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 88% 76%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 22% 84%, rgba(255, 255, 255, 0.5), transparent);
+    }
+  </style>
+</head>
+<body class="text-slateDeep font-sans antialiased selection:bg-goldSoft selection:text-pineDeep overflow-x-hidden">
+
+  <!-- Canevas de flocons de neige (fluide 60fps, non bloquant et désactivable) -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
+
+  <!-- En-tête festif de l'enseigne -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-amber-200/70 sticky top-0 z-30 shadow-sm">
+    <!-- Fin liseré festif de Noël tout en haut -->
+    <div class="h-1.5 w-full candy-stripe" aria-hidden="true"></div>
+
+    <div class="max-w-[900px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identité Ludikids SA avec bonnet de Noël -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative w-11 h-11 rounded-2xl bg-pineDeep text-white flex items-center justify-center shadow-md shrink-0" aria-hidden="true">
+          <!-- Bonnet de Noël posé sur le coin du logo -->
+          <svg class="w-6 h-6 absolute -top-2.5 -right-2 drop-shadow-sm" viewBox="0 0 32 32" fill="none">
+            <path d="M5 20C8 9 18 5 26 11C23 13 22 16 22 20H5Z" fill="#B91C1C"/>
+            <rect x="3.5" y="18.5" width="20.5" height="4.5" rx="2.25" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+            <circle cx="26.5" cy="11" r="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+          </svg>
+          <!-- Logo cubes de jeu -->
+          <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <circle cx="17.5" cy="17.5" r="3.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xl font-bold tracking-tight text-pineDeep leading-none">Ludikids SA</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-berryLight border border-red-200 text-berry text-[11px] font-semibold">
+              Édition Noël
+            </span>
+          </div>
+          <span class="text-xs text-slate-500 font-medium block mt-0.5">Atelier de Jeux &amp; Jouets éducatifs — Liège, Belgique</span>
+        </div>
+      </div>
+
+      <!-- Commandes : Neige, Mode Repères Cours RGPD, Badge conformité -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="toggleSnowBtn"
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-frost hover:bg-sky-100/80 border border-sky-200 text-slateDeep text-xs font-semibold transition-colors cursor-pointer"
+          title="Activer ou mettre en pause les flocons et la guirlande"
+        >
+          <span aria-hidden="true">❄️</span>
+          <span id="snowBtnLabel">Neige : ON</span>
+        </button>
+
+        <button
+          type="button"
+          id="toggleGuideBtn"
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-goldSoft hover:bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-semibold transition-colors cursor-pointer"
+          title="Afficher les repères juridiques du cours HELMo sur chaque section"
+        >
+          <span aria-hidden="true">🎓</span>
+          <span id="guideBtnLabel">Repères cours RGPD</span>
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pineLight border border-emerald-200 text-pine text-xs font-semibold">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>RGPD (UE 2016/679)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guirlande lumineuse de Noël sous la barre d'en-tête -->
+    <div class="w-full overflow-hidden h-5 -mb-5 pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-full h-5 min-w-[720px]" viewBox="0 0 1200 26" preserveAspectRatio="none" fill="none">
+        <path d="M0 3 Q 75 18 150 4 T 300 4 T 450 4 T 600 4 T 750 4 T 900 4 T 1050 4 T 1200 4" stroke="#1E3A2F" stroke-width="1.4" opacity="0.55" fill="none"/>
+        <g>
+          <circle cx="48" cy="11" r="4" fill="#F59E0B" class="bulb text-amber-400"/>
+          <circle cx="110" cy="11" r="4" fill="#DC2626" class="bulb bulb-delay-1 text-red-500"/>
+          <circle cx="192" cy="10" r="4" fill="#10B981" class="bulb bulb-delay-2 text-emerald-400"/>
+          <circle cx="262" cy="11" r="4" fill="#FDE68A" class="bulb bulb-delay-3 text-amber-200"/>
+          <circle cx="345" cy="10" r="4" fill="#DC2626" class="bulb bulb-delay-4 text-red-500"/>
+          <circle cx="412" cy="11" r="4" fill="#F59E0B" class="bulb text-amber-400"/>
+          <circle cx="495" cy="10" r="4" fill="#38BDF8" class="bulb bulb-delay-1 text-sky-300"/>
+          <circle cx="562" cy="11" r="4" fill="#10B981" class="bulb bulb-delay-2 text-emerald-400"/>
+          <circle cx="645" cy="10" r="4" fill="#F59E0B" class="bulb bulb-delay-3 text-amber-400"/>
+          <circle cx="712" cy="11" r="4" fill="#DC2626" class="bulb bulb-delay-4 text-red-500"/>
+          <circle cx="795" cy="10" r="4" fill="#FDE68A" class="bulb text-amber-200"/>
+          <circle cx="862" cy="11" r="4" fill="#10B981" class="bulb bulb-delay-1 text-emerald-400"/>
+          <circle cx="945" cy="10" r="4" fill="#DC2626" class="bulb bulb-delay-2 text-red-500"/>
+          <circle cx="1012" cy="11" r="4" fill="#F59E0B" class="bulb bulb-delay-3 text-amber-400"/>
+          <circle cx="1095" cy="10" r="4" fill="#38BDF8" class="bulb bulb-delay-4 text-sky-300"/>
+          <circle cx="1158" cy="11" r="4" fill="#10B981" class="bulb text-emerald-400"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Conteneur principal centré -->
+  <main class="max-w-[900px] mx-auto px-4 sm:px-6 pt-9 pb-10 space-y-7 relative z-10">
+
+    <!-- 1. Hero festif de Noël + Garantie de liberté du consentement -->
+    <section class="relative overflow-hidden rounded-3xl bg-pineDeep hero-stars text-white p-6 sm:p-9 shadow-lg border border-emerald-900/60">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-red-600/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Petit rameau de houx décoratif en haut à droite -->
+      <svg class="absolute top-4 right-4 w-12 h-12 opacity-85 pointer-events-none hidden sm:block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 32C25 22 14 20 8 24C13 30 12 37 16 42C22 39 27 37 32 32Z" fill="#1E7A45"/>
+        <path d="M32 32C39 22 50 20 56 24C51 30 52 37 48 42C42 39 37 37 32 32Z" fill="#166534"/>
+        <circle cx="32" cy="31" r="4.2" fill="#DC2626"/>
+        <circle cx="27.5" cy="36" r="3.6" fill="#B91C1C"/>
+        <circle cx="36.5" cy="36" r="3.6" fill="#EF4444"/>
+      </svg>
+
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="christmasCountdown" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-berry/95 border border-red-400/40 text-amber-100 text-xs font-semibold shadow-sm">
+              🎄 Magie de Noël chez Ludikids
+            </span>
+            <span class="rgpd-tag items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold">
+              Liberté du consentement (Ex. Walmart — Slide 18)
+            </span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+            La magie des fêtes, la liberté de vos choix en plus
+          </h1>
+
+          <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
+            Chez <strong class="font-semibold text-amber-200">Ludikids SA</strong>, nos catalogues et actualités de Noël se choisissent comme un cadeau sur mesure : en toute transparence, sans case pré-cochée et sans aucune obligation.
+          </p>
+        </div>
+
+        <!-- Illustration SVG festive (sapin décoré, cadeau doré et étoile) -->
+        <div class="hidden md:flex items-center justify-center shrink-0" aria-hidden="true">
+          <div class="w-36 h-36 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex items-center justify-center p-3">
+            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+              <path d="M54 11L56.8 18.2L64.5 18.8L58.6 23.8L60.5 31.3L54 27.2L47.5 31.3L49.4 23.8L43.5 18.8L51.2 18.2L54 11Z" fill="#FBBF24"/>
+              <path d="M54 26L76 54H32L54 26Z" fill="#1E7A45"/>
+              <path d="M54 44L82 76H26L54 44Z" fill="#166534"/>
+              <path d="M54 64L87 96H21L54 64Z" fill="#14532D"/>
+              <rect x="49" y="96" width="10" height="12" rx="2" fill="#92400E"/>
+              <circle cx="48" cy="50" r="3.2" fill="#EF4444"/>
+              <circle cx="62" cy="60" r="3" fill="#FBBF24"/>
+              <circle cx="42" cy="72" r="3.2" fill="#FDE68A"/>
+              <circle cx="64" cy="82" r="3.4" fill="#EF4444"/>
+              <circle cx="51" cy="87" r="2.8" fill="#38BDF8"/>
+              <rect x="74" y="84" width="28" height="24" rx="4" fill="#B91C1C"/>
+              <rect x="85.5" y="84" width="5" height="24" fill="#FBBF24"/>
+              <rect x="74" y="93.5" width="28" height="5" fill="#FBBF24"/>
+              <path d="M88 84C84 78 78 79 80 84H88ZM88 84C92 78 98 79 96 84H88Z" fill="#FDE68A"/>
+              <ellipse cx="60" cy="110" rx="46" ry="4" fill="#FFFFFF" fill-opacity="0.22"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeau garantissant l'absence de contrainte (Liberté du consentement) -->
+      <div class="relative mt-6 p-4 rounded-2xl bg-white/10 border border-amber-300/30 backdrop-blur-sm flex items-start gap-3.5" role="note">
+        <div class="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+            <strong class="font-semibold text-amber-200">Inscription 100 % facultative :</strong> ne cocher aucune case n’entraîne aucune restriction. Vous pouvez librement consulter nos idées cadeaux, créer un compte client ou passer commande pour les fêtes.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-0.5 text-[11px] font-medium text-emerald-100">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">✓ 0 case pré-cochée</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">✓ 0 revente de données</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">✓ Retrait immédiat en 1 clic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone de notification dynamique (remplace tout usage d'alert()) -->
+    <div id="feedbackBanner" class="hidden rounded-2xl p-4 sm:p-5 border text-sm transition-all shadow-sm" role="status" aria-live="polite"></div>
+
+    <!-- Formulaire principal de consentement -->
+    <form id="consentForm" novalidate class="space-y-7">
+
+      <!-- 2. Collecte minimisée (Principe de proportionnalité) -->
+      <section aria-labelledby="section-coordonnees" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card relative">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-berryLight text-berry font-bold text-sm inline-flex items-center justify-center">1</span>
+              <h2 id="section-coordonnees" class="font-display text-xl font-bold text-pineDeep">Vos coordonnées d’envoi</h2>
+              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
+                Proportionnalité (Slide 3) &amp; Infobulles Cyber-Duck (Slide 13)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+              Nous collectons uniquement le strict nécessaire : pas d’adresse postale, pas de numéro de téléphone, pas d’âge de vos enfants ni de coordonnées de vos proches.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-pine bg-pineLight border border-emerald-200/80 px-2.5 py-1 rounded-full shrink-0">
+            Données minimisées
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Champ Adresse e-mail (obligatoire) avec infobulle Cyber-Duck -->
+          <div class="relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="emailInput" class="block text-sm font-semibold text-slateDeep">
+                Adresse e-mail <span class="text-berry font-bold" aria-hidden="true">*</span>
+                <span class="sr-only">(obligatoire)</span>
+              </label>
+              <button
+                type="button"
+                class="tooltip-trigger w-6 h-6 rounded-full bg-pineDeep text-amber-300 text-xs font-bold flex items-center justify-center hover:bg-pine transition-colors cursor-pointer"
+                aria-expanded="false"
+                aria-controls="emailTooltipBox"
+                data-tooltip="emailTooltipBox"
+                title="Pourquoi demandons-nous votre adresse e-mail ?"
+              >
+                ?
+              </button>
+            </div>
+
+            <div
+              id="emailTooltipBox"
+              role="tooltip"
+              class="tooltip-box hidden mb-2.5 p-3.5 rounded-xl bg-pineDeep text-white text-xs leading-relaxed shadow-lg border border-emerald-800"
+            >
+              <p class="font-semibold text-amber-300 mb-1">Pourquoi votre adresse e-mail ?</p>
+              <p>Elle sert exclusivement à vous envoyer les rubriques que vous aurez cochées ci-dessous et à vous permettre de modifier ou retirer votre accord à tout moment en un clic.</p>
+            </div>
+
+            <input
+              type="email"
+              id="emailInput"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="exemple@domaine.be"
+              class="w-full rounded-xl border border-slate-300 bg-snow px-4 py-3 text-sm text-slateDeep placeholder:text-slate-400 focus:border-pine focus:bg-white transition-colors"
+            />
+            <p id="emailError" class="hidden mt-1.5 text-xs font-medium text-berry" role="alert">
+              Veuillez saisir une adresse e-mail valide (ex. : parent@exemple.be) pour enregistrer vos choix.
+            </p>
+            <p class="mt-1.5 text-xs text-slate-500">Seul champ obligatoire pour horodater et acheminer vos choix.</p>
+          </div>
+
+          <!-- Champ Prénom (explicitement facultatif) avec infobulle Cyber-Duck -->
+          <div class="relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <label for="firstNameInput" class="block text-sm font-semibold text-slateDeep">
+                  Prénom
+                </label>
+                <span class="text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">Facultatif</span>
+              </div>
+              <button
+                type="button"
+                class="tooltip-trigger w-6 h-6 rounded-full bg-slate-200 text-slateDeep text-xs font-bold flex items-center justify-center hover:bg-slate-300 transition-colors cursor-pointer"
+                aria-expanded="false"
+                aria-controls="firstNameTooltipBox"
+                data-tooltip="firstNameTooltipBox"
+                title="Pourquoi demandons-nous votre prénom ?"
+              >
+                ?
+              </button>
+            </div>
+
+            <div
+              id="firstNameTooltipBox"
+              role="tooltip"
+              class="tooltip-box hidden mb-2.5 p-3.5 rounded-xl bg-pineDeep text-white text-xs leading-relaxed shadow-lg border border-emerald-800"
+            >
+              <p class="font-semibold text-amber-300 mb-1">Champ totalement optionnel :</p>
+              <p>Si vous choisissez de le renseigner, votre prénom est uniquement utilisé pour personnaliser la formule d’accueil de nos courriels (« Bonjour Camille »).</p>
+            </div>
+
+            <input
+              type="text"
+              id="firstNameInput"
+              name="firstName"
+              autocomplete="given-name"
+              placeholder="Ex. : Camille"
+              class="w-full rounded-xl border border-slate-300 bg-snow px-4 py-3 text-sm text-slateDeep placeholder:text-slate-400 focus:border-pine focus:bg-white transition-colors"
+            />
+            <p class="mt-1.5 text-xs text-slate-500">Laissez vide si vous préférez un accueil neutre.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Bloc 2 — Communications de Ludikids SA (actif, décoché par défaut, spécifique & granulaire) -->
+      <section aria-labelledby="section-ludikids" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-pineLight text-pine font-bold text-sm inline-flex items-center justify-center">2</span>
+              <h2 id="section-ludikids" class="font-display text-xl font-bold text-pineDeep">Communications de Ludikids SA</h2>
+              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
+                Actif &amp; univoque (Slide 6) + Spécifique &amp; granulaire (Slides 14, 17)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+              Toutes les cases sont décochées par défaut (« qui ne dit mot ne consent pas »). Cochez uniquement ce qui vous intéresse.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-gold bg-goldSoft border border-amber-200 px-2.5 py-1 rounded-full shrink-0">
+            Choix à la carte
+          </span>
+        </div>
+
+        <div class="mt-6 space-y-5">
+
+          <!-- Option 2A : Catalogues saisonniers + sous-cases granulaires -->
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
+            <label for="optCatalogues" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optCatalogues"
+                name="catalogues"
+                class="festive-check mt-1 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div class="flex-1">
+                <span class="block text-sm sm:text-base font-semibold text-pineDeep">
+                  Les catalogues saisonniers de jouets (jusqu’à 3 envois par an)
+                </span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Recevez par e-mail nos sélections illustrées avant les grandes fêtes des enfants. Sélectionnez librement tout ou partie des éditions ci-dessous :
+                </span>
+              </div>
+            </label>
+
+            <!-- Sous-cases granulaires pour Pâques, Saint-Nicolas et Noël -->
+            <div class="mt-4 pl-0 sm:pl-9 pt-3.5 border-t border-slate-200/80">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">Sélection granulaire par fête :</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label for="subPaques" class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-pine/50 cursor-pointer select-none transition-colors">
+                  <input
+                    type="checkbox"
+                    id="subPaques"
+                    name="cat_paques"
+                    class="sub-catalogue festive-check w-4 h-4 rounded border-slate-300 cursor-pointer shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <span class="text-xs sm:text-sm font-semibold text-slateDeep block">🐣 Pâques</span>
+                    <span class="text-[11px] text-slate-500">Printemps • jeux plein air</span>
+                  </div>
+                </label>
+
+                <label for="subSaintNicolas" class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-pine/50 cursor-pointer select-none transition-colors">
+                  <input
+                    type="checkbox"
+                    id="subSaintNicolas"
+                    name="cat_saint_nicolas"
+                    class="sub-catalogue festive-check w-4 h-4 rounded border-slate-300 cursor-pointer shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <span class="text-xs sm:text-sm font-semibold text-slateDeep block">🎁 Saint-Nicolas</span>
+                    <span class="text-[11px] text-slate-500">Novembre • grands favoris</span>
+                  </div>
+                </label>
+
+                <label for="subNoel" class="relative flex items-center gap-2.5 p-3 rounded-xl bg-berryLight/55 border border-red-200 hover:border-berry/60 cursor-pointer select-none transition-colors">
+                  <input
+                    type="checkbox"
+                    id="subNoel"
+                    name="cat_noel"
+                    class="sub-catalogue festive-check w-4 h-4 rounded border-slate-300 cursor-pointer shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs sm:text-sm font-semibold text-berryDark">🎄 Noël</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-berry text-white">Saison</span>
+                    </div>
+                    <span class="text-[11px] text-slate-600">Décembre • idées sous le sapin</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option 2B : Actions promotionnelles en magasin -->
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
+            <label for="optPromos" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optPromos"
+                name="promotions"
+                class="festive-check mt-1 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div>
+                <span class="block text-sm sm:text-base font-semibold text-pineDeep">
+                  Les actions promotionnelles &amp; animations en magasin
+                </span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Recevez nos offres spéciales en boutique, ventes privées de fin d’année, ateliers créatifs et journées démonstration dans nos magasins Ludikids.
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Option 2C : Enquêtes de satisfaction -->
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
+            <label for="optEnquetes" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optEnquetes"
+                name="enquetes"
+                class="festive-check mt-1 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div>
+                <span class="block text-sm sm:text-base font-semibold text-pineDeep">
+                  Les enquêtes de satisfaction clients
+                </span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Recevez occasionnellement un court questionnaire (2 minutes) après un achat ou une visite afin d’améliorer la qualité de nos conseils et services.
+                </span>
+              </div>
+            </label>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Bloc 3 — Nouveautés de nos partenaires commerciaux (dissociées et nominatives) -->
+      <section aria-labelledby="section-partenaires" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-goldSoft text-gold font-bold text-sm inline-flex items-center justify-center">3</span>
+              <h2 id="section-partenaires" class="font-display text-xl font-bold text-pineDeep">Nouveautés de nos partenaires commerciaux</h2>
+              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
+                Dissociation entreprise / partenaires nommés (Ex. DigitaWeb — Slide 16)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+              Ces autorisations sont strictement séparées des envois de Ludikids SA et portent uniquement sur des fabricants nommément identifiés.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-slateDeep bg-slate-100 px-2.5 py-1 rounded-full shrink-0">
+            Partenaires désignés
+          </span>
+        </div>
+
+        <!-- Engagement clair de non-vente des données -->
+        <div class="mt-4 p-3.5 rounded-xl bg-pineLight/65 border border-emerald-200/80 text-xs sm:text-sm text-pineDeep">
+          <strong class="font-semibold">Engagement de confiance :</strong> Ludikids SA ne vend ni ne loue jamais votre adresse e-mail. Les actualités ci-dessous ne concernent que les marques que vous cochez explicitement.
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <!-- Case dédiée LEGO® -->
+          <div class="rounded-2xl border border-amber-200/90 p-4 sm:p-5 bg-goldSoft/40 hover:border-gold/70 transition-colors">
+            <label for="optLego" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optLego"
+                name="partenaire_lego"
+                class="festive-check mt-1 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div>
+                <span class="block text-sm sm:text-base font-semibold text-pineDeep">
+                  Les nouveautés et coffrets exclusifs de la marque LEGO®
+                </span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Partenaire nommément désigné : <strong class="font-semibold text-slateDeep">LEGO System A/S</strong> (nouvelles gammes, éditions spéciales fêtes et ateliers construction).
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Case dédiée aux autres partenaires fabricants nommément désignés + sélection granulaire par marque -->
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
+            <label for="optAutresPartenaires" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optAutresPartenaires"
+                name="partenaires_autres"
+                class="festive-check mt-1 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div class="flex-1">
+                <span class="block text-sm sm:text-base font-semibold text-pineDeep">
+                  Les nouveautés de nos autres partenaires fabricants nommément désignés
+                </span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Cochez pour sélectionner les 4 éditeurs partenaires ci-dessous, ou ouvrez la liste pour choisir individuellement vos marques préférées.
+                </span>
+              </div>
+            </label>
+
+            <!-- Accordéon interactif listant nominativement et granulairement les 4 partenaires -->
+            <div class="mt-3 pl-0 sm:pl-9">
+              <button
+                type="button"
+                id="partnersAccordionBtn"
+                aria-expanded="false"
+                aria-controls="partnersListPanel"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-berry hover:text-berryDark underline underline-offset-4 cursor-pointer py-1"
+              >
+                <span id="partnersAccordionLabel">Afficher &amp; choisir individuellement parmi les 4 partenaires nommés</span>
+                <svg id="partnersChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <div id="partnersListPanel" class="hidden mt-3 p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2.5">
+                <p class="font-semibold text-pineDeep">Choix nominatif et individuel des partenaires fabricants :</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <label for="subPlaymobil" class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-pine/50 cursor-pointer select-none">
+                    <input type="checkbox" id="subPlaymobil" name="part_playmobil" class="sub-partner festive-check mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0" />
+                    <span><strong class="text-slateDeep block">Playmobil</strong><span class="text-[11px] text-slate-500">geobra Brandstätter Stiftung &amp; Co. KG</span></span>
+                  </label>
+                  <label for="subRavensburger" class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-pine/50 cursor-pointer select-none">
+                    <input type="checkbox" id="subRavensburger" name="part_ravensburger" class="sub-partner festive-check mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0" />
+                    <span><strong class="text-slateDeep block">Ravensburger</strong><span class="text-[11px] text-slate-500">Ravensburger Verlag GmbH</span></span>
+                  </label>
+                  <label for="subAsmodee" class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-pine/50 cursor-pointer select-none">
+                    <input type="checkbox" id="subAsmodee" name="part_asmodee" class="sub-partner festive-check mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0" />
+                    <span><strong class="text-slateDeep block">Asmodee</strong><span class="text-[11px] text-slate-500">Asmodee Group — jeux de société</span></span>
+                  </label>
+                  <label for="subKapla" class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-pine/50 cursor-pointer select-none">
+                    <input type="checkbox" id="subKapla" name="part_kapla" class="sub-partner festive-check mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0" />
+                    <span><strong class="text-slateDeep block">Kapla</strong><span class="text-[11px] text-slate-500">Kapla SAS — construction en bois</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bloc 4 — Séparation d'avec les Conditions Générales (Exemple Sainsbury's) -->
+      <section aria-labelledby="section-cgv" class="bg-parchment/90 rounded-2xl border border-stone-300/80 p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-white border border-stone-300 text-slateDeep font-bold text-sm inline-flex items-center justify-center">4</span>
+            <h2 id="section-cgv" class="font-display text-lg font-bold text-pineDeep">
+              Cadre contractuel (distinct du marketing)
+            </h2>
+            <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
+              Séparation CGV / Marketing (Ex. Sainsbury’s — Slide 15)
+            </span>
+          </div>
+          <span class="text-xs font-medium text-slate-600 bg-white border border-stone-200 px-2.5 py-1 rounded-full">
+            Base contractuelle (Art. 6.1.b)
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          Le RGPD interdit de grouper l’acceptation des conditions générales avec les envois publicitaires. Cochez ci-dessous uniquement si vous souhaitez simuler la création d’un compte client en parallèle :
+        </p>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
+          <label for="optCgv" class="flex items-start gap-3.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="optCgv"
+              name="cgv_compte"
+              class="festive-check mt-0.5 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+            />
+            <span class="text-xs sm:text-sm text-slateDeep leading-relaxed">
+              <strong>Création d’un compte client (optionnel) :</strong> J’ai lu et j’accepte les <span class="underline decoration-slate-400">Conditions Générales de Vente et d’Utilisation</span> de Ludikids SA (nécessaires uniquement à l’exécution du contrat de compte client, indépendamment de toute prospection commerciale).
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Barre d'action du formulaire -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 festive-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left space-y-1">
+          <p id="liveSelectionSummary" class="text-xs sm:text-sm font-semibold text-pineDeep">
+            0 rubrique marketing sélectionnée — vous pouvez tout de même enregistrer votre choix.
+          </p>
+          <p class="text-xs text-slate-500">
+            Aucun envoi ne sera déclenché sans case explicitement cochée.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+          <button
+            type="button"
+            id="resetFormBtn"
+            class="px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-600 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+          >
+            Réinitialiser
+          </button>
+          <button
+            type="submit"
+            class="flex-1 sm:flex-none px-7 py-3.5 rounded-xl bg-berry hover:bg-berryDark active:scale-[0.99] text-white font-semibold text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Enregistrer mes préférences</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- 6. Démonstration interactive après validation (Preuve du consentement & Retrait granulaire) -->
+    <section id="postValidationSection" class="hidden space-y-6 pt-2" aria-labelledby="title-post-validation">
+      <div class="border-t-2 border-dashed border-amber-300/80 pt-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-pine">Démonstration interactive RGPD</span>
+              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
+                Preuve (Slide 5) + Retrait facile &amp; granulaire (Ex. The Guardian / Spotify / Daily Sip — Slides 19-20)
+              </span>
+            </div>
+            <h2 id="title-post-validation" class="font-display text-2xl font-bold text-pineDeep mt-0.5">
+              Preuve horodatée &amp; Centre de retrait granulaire
+            </h2>
+          </div>
+          <span class="text-xs text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-sm">
+            Simulation de l’espace accessible depuis chaque e-mail
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Module A : Journal de preuve du consentement (Démontrabilité RGPD - art. 7.1) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 festive-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <h3 class="text-base font-bold text-pineDeep flex items-center gap-2">
+                  <svg class="w-5 h-5 text-pine" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>Journal de preuve du consentement</span>
+                </h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pineLight text-pine">Art. 7.1 RGPD</span>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
+                Ludikids SA conserve une trace probatoire horodatée démontrant précisément à quelles finalités vous avez consenti (ou non) et chaque modification ultérieure.
+              </p>
+
+              <!-- Métadonnées horodatées -->
+              <dl class="mt-4 bg-snow rounded-xl p-3.5 border border-slate-200/80 text-xs space-y-1.5 font-mono">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">ID Preuve :</dt>
+                  <dd id="proofId" class="font-semibold text-pineDeep">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Dernière MAJ :</dt>
+                  <dd id="proofTimestamp" class="font-semibold text-slateDeep text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Titulaire :</dt>
+                  <dd id="proofIdentity" class="font-semibold text-slateDeep truncate">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Base légale :</dt>
+                  <dd class="font-semibold text-pine">Consentement (Art. 6.1.a)</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Rythme choisi :</dt>
+                  <dd id="proofFrequency" class="font-semibold text-slateDeep text-right">Standard</dd>
+                </div>
+              </dl>
+
+              <!-- Statut détaillé de chaque finalité -->
+              <div class="mt-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">État enregistré par finalité :</h4>
+                <ul id="proofStatusList" class="space-y-1.5 text-xs">
+                  <!-- Rempli dynamiquement -->
+                </ul>
+              </div>
+
+              <!-- Historique chronologique des événements probatoires -->
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Historique horodaté (piste d’audit) :</h4>
+                <ul id="auditLogList" class="space-y-1 text-[11px] font-mono text-slate-600 max-h-28 overflow-y-auto pr-1">
+                  <!-- Rempli dynamiquement -->
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-[11px] text-slate-400">Principe d’accountability (Art. 5.2 &amp; 7.1)</p>
+              <button
+                type="button"
+                id="downloadProofBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-pineDeep hover:bg-pine text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Télécharger le reçu (.json)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Module B : Centre de gestion et de retrait granulaire (Modèles Spotify / The Daily Sip / The Guardian) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 festive-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <h3 class="text-base font-bold text-pineDeep flex items-center gap-2">
+                  <svg class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                  </svg>
+                  <span>Centre de retrait granulaire</span>
+                </h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-goldSoft text-gold">Art. 7.3 RGPD</span>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">
+                Le retrait est aussi simple que l’inscription. Vous pouvez moduler la fréquence ou désactiver une seule rubrique, sans être contraint au « tout ou rien ».
+              </p>
+
+              <!-- Option de contact modéré (modèle The Daily Sip / Spotify) -->
+              <fieldset class="mt-4 p-3.5 rounded-xl bg-goldSoft/65 border border-amber-200/90">
+                <legend class="text-xs font-bold text-pineDeep px-1">Contact modéré : choisissez votre rythme</legend>
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-200/70 cursor-pointer text-xs">
+                    <input type="radio" name="freqMode" value="standard" checked class="accent-pine cursor-pointer" />
+                    <span class="font-medium text-slateDeep">Standard</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-200/70 cursor-pointer text-xs">
+                    <input type="radio" name="freqMode" value="mensuel" class="accent-pine cursor-pointer" />
+                    <span class="font-medium text-slateDeep">1× / mois max</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-200/70 cursor-pointer text-xs">
+                    <input type="radio" name="freqMode" value="fetes" class="accent-pine cursor-pointer" />
+                    <span class="font-medium text-slateDeep">Fêtes seules</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Interrupteurs rapides par rubrique -->
+              <div class="mt-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  Retrait ciblé par rubrique (effet immédiat) :
+                </p>
+                <div id="granularTogglesList" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+                  <!-- Rempli dynamiquement -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton rouge bien visible de désinscription totale en un clic (modèle The Guardian) -->
+            <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+              <button
+                type="button"
+                id="unsubscribeAllBtn"
+                class="w-full py-3 px-4 rounded-xl bg-berry hover:bg-berryDark active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                </svg>
+                <span>Tout désinscrire en un clic (retrait total immédiat)</span>
+              </button>
+
+              <!-- Enquête facultative APRÈS désinscription (n'entrave jamais le retrait, inspiré The Guardian / The Daily Sip) -->
+              <div id="postUnsubscribeReasonBox" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                <p class="font-semibold text-slateDeep">Votre désinscription est déjà effective. Souhaitez-vous (facultatif) nous indiquer la raison ?</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="reason-chip px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-pine text-slate-700 cursor-pointer transition-colors">Trop d’e-mails</button>
+                  <button type="button" class="reason-chip px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-pine text-slate-700 cursor-pointer transition-colors">Contenu non pertinent</button>
+                  <button type="button" class="reason-chip px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-pine text-slate-700 cursor-pointer transition-colors">Protection de ma vie privée</button>
+                </div>
+                <p id="reasonThanks" class="hidden text-pine font-semibold">Merci pour votre retour anonyme.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Encart synthétique d'information éclairée (Modèles LinkedIn + Renault / L'Oréal + France Télévisions) -->
+    <section aria-labelledby="section-en-bref" class="bg-pineDeep text-emerald-50 rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-900">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-800/80">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="section-en-bref" class="font-display text-xl sm:text-2xl font-bold text-white">
+              En bref : comment protégeons-nous vos données ?
+            </h2>
+            <span class="rgpd-tag mt-1 items-center px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold">
+              Consentement éclairé : Synthèse LinkedIn (Slide 11) + Mentions obligatoires (Slide 12) + Q&amp;R Renault/L’Oréal (Slides 7-9)
+            </span>
+          </div>
+        </div>
+        <span class="text-xs font-semibold text-amber-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+          Transparence claire (Art. 13 RGPD)
+        </span>
+      </div>
+
+      <!-- Vue synthétique en 2 colonnes façon LinkedIn (Détail à gauche | En une phrase à droite) -->
+      <div class="mt-5 divide-y divide-emerald-800/70 rounded-2xl bg-white/[0.04] border border-emerald-800/70 overflow-hidden text-xs sm:text-sm">
+        <div class="hidden md:grid md:grid-cols-12 bg-white/[0.05] px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          <div class="col-span-7">Information détaillée</div>
+          <div class="col-span-5 pl-4 border-l border-emerald-800/80">En une phrase (résumé)</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:px-5 items-center">
+          <div class="md:col-span-7">
+            <h3 class="font-semibold text-amber-300 mb-0.5">Responsable du traitement</h3>
+            <p class="text-emerald-100/90 leading-relaxed">
+              <strong>Ludikids SA</strong>, Rue Saint-Paul 42, 4000 Liège (Belgique) — BCE : <span class="font-mono text-xs">0412.345.678</span>.
+            </p>
+          </div>
+          <div class="md:col-span-5 md:pl-4 md:border-l md:border-emerald-800/70 text-emerald-200/90 italic">
+            « C’est notre enseigne belge Ludikids SA qui veille sur vos données. »
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:px-5 items-center">
+          <div class="md:col-span-7">
+            <h3 class="font-semibold text-amber-300 mb-0.5">Finalités &amp; Base légale</h3>
+            <p class="text-emerald-100/90 leading-relaxed">
+              Envoi par courriel des seules rubriques cochées (catalogues, promotions, enquêtes ou partenaires). Base juridique : votre <strong>consentement explicite</strong> (art. 6.1.a RGPD).
+            </p>
+          </div>
+          <div class="md:col-span-5 md:pl-4 md:border-l md:border-emerald-800/70 text-emerald-200/90 italic">
+            « Vous ne recevez que ce que vous avez expressément demandé. »
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:px-5 items-center">
+          <div class="md:col-span-7">
+            <h3 class="font-semibold text-amber-300 mb-0.5">Destinataires des données</h3>
+            <p class="text-emerald-100/90 leading-relaxed">
+              L’équipe communication de Ludikids SA, notre prestataire européen de routage d’e-mails (sous-traitant sécurisé) et, <strong>uniquement si vous cochez la case</strong>, le fabricant nommément désigné (ex. : LEGO System A/S).
+            </p>
+          </div>
+          <div class="md:col-span-5 md:pl-4 md:border-l md:border-emerald-800/70 text-emerald-200/90 italic">
+            « Aucune revente ; seuls nos outils d’envoi et les marques cochées y accèdent. »
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 sm:px-5 items-center">
+          <div class="md:col-span-7">
+            <h3 class="font-semibold text-amber-300 mb-0.5">Durée de conservation</h3>
+            <p class="text-emerald-100/90 leading-relaxed">
+              <strong>3 ans maximum</strong> à compter de votre dernier contact actif (ouverture ou clic dans un e-mail) ou jusqu’au retrait de votre consentement, puis suppression ou anonymisation.
+            </p>
+          </div>
+          <div class="md:col-span-5 md:pl-4 md:border-l md:border-emerald-800/70 text-emerald-200/90 italic">
+            « Après 3 ans sans nouvelles ou dès votre désinscription, nous effaçons. »
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Questions-Réponses accessibles (modèles Renault / L'Oréal) -->
+      <div class="mt-5 space-y-2.5">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Questions fréquentes (langage clair)</p>
+
+        <details class="group rounded-xl bg-white/[0.06] border border-emerald-800/80 p-3.5 text-xs sm:text-sm">
+          <summary class="font-semibold text-white cursor-pointer flex items-center justify-between gap-2 list-none">
+            <span>Quelles données personnelles collectez-vous sur cette page ?</span>
+            <span class="text-amber-300 transition-transform group-open:rotate-45 text-base leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-emerald-100/90 leading-relaxed">
+            Uniquement votre adresse e-mail (obligatoire pour envoyer les messages), votre prénom si vous souhaitez le partager, ainsi que vos choix de rubriques et leur horodatage (preuve de consentement).
+          </p>
+        </details>
+
+        <details class="group rounded-xl bg-white/[0.06] border border-emerald-800/80 p-3.5 text-xs sm:text-sm">
+          <summary class="font-semibold text-white cursor-pointer flex items-center justify-between gap-2 list-none">
+            <span>Comment exercer mes droits (accès, rectification, effacement, opposition) ?</span>
+            <span class="text-amber-300 transition-transform group-open:rotate-45 text-base leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-emerald-100/90 leading-relaxed">
+            Cliquez sur le lien « Gérer mes préférences / Me désinscrire » présent en bas de chaque courriel, ou écrivez simplement à notre DPO à <a href="mailto:privacy@ludikids.be" class="text-amber-300 font-semibold underline underline-offset-2 hover:text-amber-200">privacy@ludikids.be</a> (ou par courrier à Rue Saint-Paul 42, 4000 Liège). <em>Aucune photocopie de carte d’identité n’est demandée sauf doute raisonnable sur votre identité.</em> Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données (APD — Belgique).
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Silhouette enneigée de sapins de Noël au-dessus du pied de page -->
+  <div class="w-full overflow-hidden pointer-events-none select-none mt-4" aria-hidden="true">
+    <svg class="w-full h-14 sm:h-20 block" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none">
+      <path d="M0 90V58C180 35 360 72 560 54C780 34 980 74 1200 50C1310 38 1390 48 1440 54V90H0Z" fill="#0F291E" fill-opacity="0.12"/>
+      <g fill="#0F291E" fill-opacity="0.22">
+        <polygon points="90,62 104,24 118,62"/>
+        <polygon points="118,64 130,34 142,64"/>
+        <polygon points="330,66 346,26 362,66"/>
+        <polygon points="710,58 725,20 740,58"/>
+        <polygon points="738,60 749,34 760,60"/>
+        <polygon points="1080,62 1096,22 1112,62"/>
+        <polygon points="1310,58 1326,20 1342,58"/>
+        <polygon points="1340,60 1352,32 1364,60"/>
+      </g>
+      <path d="M0 90V72C260 58 520 82 820 68C1080 56 1280 76 1440 66V90H0Z" fill="#0F291E" fill-opacity="0.08"/>
+    </svg>
+  </div>
+
+  <footer class="bg-parchment/85 border-t border-stone-200/80 py-6 px-4 text-center text-xs text-slate-500 relative z-10">
+    <div class="max-w-[900px] mx-auto space-y-1">
+      <p class="font-medium text-pineDeep">❄️ Joyeuses fêtes de fin d’année de toute l’équipe Ludikids SA (Liège) ❄️</p>
+      <p>Formulaire pédagogique conçu dans le cadre du cours « Aspects organisationnels, juridiques et éthiques — La protection des données (RGPD) » — HELMo.</p>
+    </div>
+  </footer>
+
+  <!-- Logique interactive : Flocons de neige, Compte à rebours Noël, Formulaire RGPD, Preuve & Retrait granulaire -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =====================================================================
+         1. AMBIANCE DE NOËL : COMPTE À REBOURS & NEIGE CANVAS 60 FPS
+      ===================================================================== */
+      const countdownEl = document.getElementById('christmasCountdown');
+      (function updateChristmasCountdown() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const christmas = new Date(year, 11, 25); // 25 décembre
+        const startOfToday = new Date(year, now.getMonth(), now.getDate());
+        const diffDays = Math.round((christmas - startOfToday) / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 0) {
+          countdownEl.textContent = '🎄 Joyeux Noël de toute l’équipe Ludikids !';
+        } else if (diffDays > 0 && diffDays <= 45) {
+          countdownEl.textContent = `🎄 J-${diffDays} avant Noël • Atelier Ludikids`;
+        } else if (diffDays < 0 && diffDays >= -7) {
+          countdownEl.textContent = '✨ Joyeuses fêtes de fin d’année • Ludikids';
+        } else {
+          countdownEl.textContent = '🎄 Édition Spéciale Fêtes • Atelier Ludikids';
+        }
+      })();
+
+      // Flocons de neige visibles sur fond clair ET foncé + étincelles festives à la validation
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      const toggleSnowBtn = document.getElementById('toggleSnowBtn');
+      const snowBtnLabel = document.getElementById('snowBtnLabel');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let snowEnabled = !prefersReducedMotion;
+      let animationFrameId = null;
+      let flakes = [];
+      let sparkles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createFlake(randomY = false) {
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : -14,
+          r: Math.random() * 3.2 + 1.8,
+          speedY: Math.random() * 0.9 + 0.45,
+          drift: Math.random() * 0.5 - 0.25,
+          angle: Math.random() * Math.PI * 2,
+          spin: Math.random() * 0.016 + 0.005,
+          opacity: Math.random() * 0.45 + 0.45,
+          isCrystal: Math.random() > 0.55
+        };
+      }
+
+      function initFlakes() {
+        const count = Math.min(80, Math.max(38, Math.floor(window.innerWidth / 20)));
+        flakes = Array.from({ length: count }, () => createFlake(true));
+      }
+
+      function triggerFestiveSparkles() {
+        if (!snowEnabled) return;
+        const colors = ['#F59E0B', '#FDE68A', '#B91C1C', '#165B33', '#38BDF8'];
+        const cx = canvas.width / 2;
+        const cy = Math.min(260, canvas.height * 0.35);
+        for (let i = 0; i < 36; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4 + 1.5;
+          sparkles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.6,
+            size: Math.random() * 3 + 2,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function drawCrystal(x, y, r, angle, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        // Double trait bleu glacé + cœur blanc pour rester bien lisible sur fond clair et foncé
+        ctx.strokeStyle = `rgba(115, 168, 210, ${opacity * 0.85})`;
+        ctx.lineWidth = 1.4;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-r * 1.6, 0);
+          ctx.lineTo(r * 1.6, 0);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1, r * 0.42), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateSnow() {
+        if (!snowEnabled) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.angle += f.spin;
+          f.y += f.speedY;
+          f.x += Math.sin(f.angle) * 0.5 + f.drift;
+
+          if (f.y > canvas.height + 16) {
+            flakes[i] = createFlake(false);
+            continue;
+          }
+          if (f.x > canvas.width + 16) f.x = -12;
+          if (f.x < -16) f.x = canvas.width + 12;
+
+          if (f.isCrystal) {
+            drawCrystal(f.x, f.y, f.r, f.angle, f.opacity);
+          } else {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+            ctx.shadowColor = 'rgba(71, 126, 173, 0.45)';
+            ctx.shadowBlur = 4;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(130, 180, 220, ${f.opacity * 0.65})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Étincelles festives éphémères à la validation
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.08;
+          s.alpha -= 0.018;
+          if (s.alpha <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        animationFrameId = requestAnimationFrame(animateSnow);
+      }
+
+      function applySnowState() {
+        document.body.classList.toggle('animations-paused', !snowEnabled);
+        toggleSnowBtn.setAttribute('aria-pressed', String(snowEnabled));
+        snowBtnLabel.textContent = snowEnabled ? 'Neige : ON' : 'Neige : OFF';
+        if (snowEnabled) {
+          cancelAnimationFrame(animationFrameId);
+          animateSnow();
+        } else {
+          cancelAnimationFrame(animationFrameId);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      resizeCanvas();
+      initFlakes();
+      applySnowState();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initFlakes();
+      });
+
+      toggleSnowBtn.addEventListener('click', () => {
+        snowEnabled = !snowEnabled;
+        applySnowState();
+      });
+
+      // Bouton Mode Présentation RGPD (affiche/masque les repères des slides du cours HELMo)
+      const toggleGuideBtn = document.getElementById('toggleGuideBtn');
+      const guideBtnLabel = document.getElementById('guideBtnLabel');
+      toggleGuideBtn.addEventListener('click', () => {
+        const isActive = document.body.classList.toggle('rgpd-guide-on');
+        toggleGuideBtn.setAttribute('aria-pressed', String(isActive));
+        guideBtnLabel.textContent = isActive ? 'Repères RGPD : ON' : 'Repères cours RGPD';
+      });
+
+      /* =====================================================================
+         2. LOGIQUE DU FORMULAIRE RGPD, PREUVE HORODATÉE & RETRAIT GRANULAIRE
+      ===================================================================== */
+      const form = document.getElementById('consentForm');
+      const emailInput = document.getElementById('emailInput');
+      const firstNameInput = document.getElementById('firstNameInput');
+      const emailError = document.getElementById('emailError');
+      const feedbackBanner = document.getElementById('feedbackBanner');
+      const liveSelectionSummary = document.getElementById('liveSelectionSummary');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      // Cases principales & sous-cases granulaires
+      const optCatalogues = document.getElementById('optCatalogues');
+      const subCatalogues = Array.from(document.querySelectorAll('.sub-catalogue'));
+      const optPromos = document.getElementById('optPromos');
+      const optEnquetes = document.getElementById('optEnquetes');
+      const optLego = document.getElementById('optLego');
+      const optAutresPartenaires = document.getElementById('optAutresPartenaires');
+      const subPartners = Array.from(document.querySelectorAll('.sub-partner'));
+      const optCgv = document.getElementById('optCgv');
+
+      // Accordéon partenaires
+      const partnersBtn = document.getElementById('partnersAccordionBtn');
+      const partnersPanel = document.getElementById('partnersListPanel');
+      const partnersChevron = document.getElementById('partnersChevron');
+      const partnersLabel = document.getElementById('partnersAccordionLabel');
+
+      // Post-validation
+      const postSection = document.getElementById('postValidationSection');
+      const proofIdEl = document.getElementById('proofId');
+      const proofTimestampEl = document.getElementById('proofTimestamp');
+      const proofIdentityEl = document.getElementById('proofIdentity');
+      const proofFrequencyEl = document.getElementById('proofFrequency');
+      const proofStatusList = document.getElementById('proofStatusList');
+      const auditLogList = document.getElementById('auditLogList');
+      const granularTogglesList = document.getElementById('granularTogglesList');
+      const freqRadios = Array.from(document.querySelectorAll('input[name="freqMode"]'));
+      const unsubscribeAllBtn = document.getElementById('unsubscribeAllBtn');
+      const downloadProofBtn = document.getElementById('downloadProofBtn');
+      const postUnsubscribeReasonBox = document.getElementById('postUnsubscribeReasonBox');
+      const reasonThanks = document.getElementById('reasonThanks');
+
+      // État applicatif
+      let currentProofId = null;
+      let auditHistory = [];
+
+      // Finalités granulaires suivies dans la preuve et le centre de retrait
+      const consentItems = [
+        { id: 'subPaques', label: 'Catalogue de Pâques (Ludikids SA)', group: 'Catalogues' },
+        { id: 'subSaintNicolas', label: 'Catalogue de Saint-Nicolas (Ludikids SA)', group: 'Catalogues' },
+        { id: 'subNoel', label: 'Catalogue de Noël (Ludikids SA)', group: 'Catalogues' },
+        { id: 'optPromos', label: 'Actions promotionnelles & ateliers magasin', group: 'Ludikids SA' },
+        { id: 'optEnquetes', label: 'Enquêtes de satisfaction clients', group: 'Ludikids SA' },
+        { id: 'optLego', label: 'Partenaire LEGO® (LEGO System A/S)', group: 'Partenaires' },
+        { id: 'subPlaymobil', label: 'Partenaire Playmobil (geobra Brandstätter)', group: 'Partenaires' },
+        { id: 'subRavensburger', label: 'Partenaire Ravensburger (Verlag GmbH)', group: 'Partenaires' },
+        { id: 'subAsmodee', label: 'Partenaire Asmodee (Asmodee Group)', group: 'Partenaires' },
+        { id: 'subKapla', label: 'Partenaire Kapla (Kapla SAS)', group: 'Partenaires' }
+      ];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 2.1 Infobulles interactives façon Cyber-Duck (clic + Échap + clic extérieur)
+      const tooltipTriggers = Array.from(document.querySelectorAll('.tooltip-trigger'));
+      function closeAllTooltips() {
+        tooltipTriggers.forEach(btn => {
+          const box = document.getElementById(btn.getAttribute('data-tooltip'));
+          if (box) box.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      tooltipTriggers.forEach(btn => {
+        const box = document.getElementById(btn.getAttribute('data-tooltip'));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = box.classList.contains('hidden');
+          closeAllTooltips();
+          if (willOpen) {
+            box.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tooltip-box') && !e.target.closest('.tooltip-trigger')) {
+          closeAllTooltips();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllTooltips();
+      });
+
+      // 2.2 Accordéon partenaires
+      partnersBtn.addEventListener('click', () => {
+        const willShow = partnersPanel.classList.contains('hidden');
+        partnersPanel.classList.toggle('hidden', !willShow);
+        partnersBtn.setAttribute('aria-expanded', String(willShow));
+        partnersChevron.classList.toggle('rotate-180', willShow);
+        partnersLabel.textContent = willShow
+          ? 'Masquer la liste nominative des 4 partenaires'
+          : 'Afficher & choisir individuellement parmi les 4 partenaires nommés';
+      });
+
+      // 2.3 Synchronisation générique parent / enfants (Catalogues & Autres Partenaires)
+      function bindParentChildGroup(parentCheckbox, childCheckboxes) {
+        parentCheckbox.addEventListener('change', () => {
+          const checked = parentCheckbox.checked;
+          parentCheckbox.indeterminate = false;
+          childCheckboxes.forEach(cb => { cb.checked = checked; });
+          updateLiveSummary();
+        });
+
+        function syncParent() {
+          const count = childCheckboxes.filter(cb => cb.checked).length;
+          if (count === 0) {
+            parentCheckbox.checked = false;
+            parentCheckbox.indeterminate = false;
+          } else if (count === childCheckboxes.length) {
+            parentCheckbox.checked = true;
+            parentCheckbox.indeterminate = false;
+          } else {
+            parentCheckbox.checked = true;
+            parentCheckbox.indeterminate = true;
+          }
+          updateLiveSummary();
+        }
+
+        childCheckboxes.forEach(cb => cb.addEventListener('change', syncParent));
+        return syncParent;
+      }
+
+      const syncCataloguesParent = bindParentChildGroup(optCatalogues, subCatalogues);
+      const syncPartnersParent = bindParentChildGroup(optAutresPartenaires, subPartners);
+
+      [optPromos, optEnquetes, optLego].forEach(cb => {
+        cb.addEventListener('change', updateLiveSummary);
+      });
+
+      function updateLiveSummary() {
+        const count = consentItems.filter(item => document.getElementById(item.id)?.checked).length;
+        if (count === 0) {
+          liveSelectionSummary.textContent = '0 rubrique marketing sélectionnée — vous pouvez tout de même enregistrer votre choix.';
+        } else {
+          liveSelectionSummary.textContent = `${count} rubrique${count > 1 ? 's' : ''} sélectionnée${count > 1 ? 's' : ''} sur ${consentItems.length} disponibles.`;
+        }
+      }
+
+      // Réinitialisation complète du formulaire
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        optCatalogues.indeterminate = false;
+        optAutresPartenaires.indeterminate = false;
+        emailError.classList.add('hidden');
+        emailInput.classList.remove('border-berry', 'bg-berryLight/50');
+        updateLiveSummary();
+        showBanner('warning', 'Formulaire réinitialisé', 'Toutes les cases ont été remises à zéro (décochées par défaut).');
+      });
+
+      // Bandeau de message accessible
+      function showBanner(type, title, message) {
+        feedbackBanner.classList.remove(
+          'hidden',
+          'bg-pineLight', 'border-emerald-300', 'text-pineDeep',
+          'bg-berryLight', 'border-red-300', 'text-berryDark',
+          'bg-goldSoft', 'border-amber-300', 'text-slateDeep'
+        );
+
+        let icon = '✓';
+        if (type === 'success') {
+          feedbackBanner.classList.add('bg-pineLight', 'border-emerald-300', 'text-pineDeep');
+        } else if (type === 'warning') {
+          feedbackBanner.classList.add('bg-goldSoft', 'border-amber-300', 'text-slateDeep');
+          icon = 'ℹ';
+        } else {
+          feedbackBanner.classList.add('bg-berryLight', 'border-red-300', 'text-berryDark');
+          icon = '!';
+        }
+
+        feedbackBanner.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-white/80 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${icon}</span>
+            <div>
+              <p class="font-bold">${escapeHtml(title)}</p>
+              <p class="text-xs sm:text-sm mt-0.5 opacity-90">${escapeHtml(message)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function getFormattedTimestamp() {
+        return new Date().toLocaleString('fr-BE', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+
+      function generateProofId() {
+        const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+        return `LK-RGPD-${new Date().getFullYear()}-${randomPart}`;
+      }
+
+      function getSelectedFreqLabel() {
+        const selected = freqRadios.find(r => r.checked)?.value || 'standard';
+        if (selected === 'mensuel') return 'Modéré (1 résumé mensuel max)';
+        if (selected === 'fetes') return 'Saisonnier (grandes fêtes uniquement)';
+        return 'Standard (selon les rubriques actives)';
+      }
+
+      // Mise à jour du journal de preuve et du centre de retrait granulaire
+      function refreshPostValidationModules(actionLabel = 'Validation formulaire') {
+        const emailVal = emailInput.value.trim();
+        const firstNameVal = firstNameInput.value.trim();
+        const timestamp = getFormattedTimestamp();
+
+        auditHistory.unshift({ time: timestamp, action: actionLabel });
+        if (auditHistory.length > 15) auditHistory.pop();
+
+        proofIdEl.textContent = currentProofId;
+        proofTimestampEl.textContent = timestamp;
+        proofIdentityEl.textContent = firstNameVal ? `${firstNameVal} <${emailVal}>` : emailVal;
+        proofFrequencyEl.textContent = getSelectedFreqLabel();
+
+        // Liste de statuts dans le journal de preuve
+        proofStatusList.innerHTML = '';
+        consentItems.forEach(item => {
+          const isActive = Boolean(document.getElementById(item.id)?.checked);
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-snow border border-slate-100';
+          li.innerHTML = `
+            <span class="text-slate-700 truncate">${escapeHtml(item.label)}</span>
+            <span class="shrink-0 font-semibold px-2 py-0.5 rounded text-[10px] ${
+              isActive
+                ? 'bg-pineLight text-pine border border-emerald-200'
+                : 'bg-slate-100 text-slate-500'
+            }">
+              ${isActive ? 'CONSENTI' : 'NON CONSENTI'}
+            </span>
+          `;
+          proofStatusList.appendChild(li);
+        });
+
+        // Séparation contractuelle des CGV dans le journal
+        const cgvLi = document.createElement('li');
+        cgvLi.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-parchment/70 border border-stone-200 mt-2';
+        cgvLi.innerHTML = `
+          <span class="text-slate-600 italic truncate">CGV Compte client (contrat — Art. 6.1.b)</span>
+          <span class="shrink-0 font-semibold px-2 py-0.5 rounded text-[10px] bg-white border border-stone-300 text-slateDeep">
+            ${optCgv.checked ? 'ACCEPTÉES' : 'NON DEMANDÉ'}
+          </span>
+        `;
+        proofStatusList.appendChild(cgvLi);
+
+        // Piste d'audit chronologique
+        auditLogList.innerHTML = '';
+        auditHistory.forEach(entry => {
+          const row = document.createElement('li');
+          row.className = 'flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-0';
+          row.innerHTML = `<span class="text-slate-400 shrink-0">${escapeHtml(entry.time)}</span><span class="text-slateDeep font-medium text-right truncate">${escapeHtml(entry.action)}</span>`;
+          auditLogList.appendChild(row);
+        });
+
+        // Interrupteurs animés du centre de retrait granulaire
+        granularTogglesList.innerHTML = '';
+        consentItems.forEach(item => {
+          const isChecked = Boolean(document.getElementById(item.id)?.checked);
+          const row = document.createElement('label');
+          row.className = 'flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-200/90 bg-snow/70 hover:bg-white cursor-pointer select-none transition-colors';
+          row.innerHTML = `
+            <span class="text-xs font-medium text-slateDeep leading-snug">${escapeHtml(item.label)}</span>
+            <span class="inline-flex items-center">
+              <input
+                type="checkbox"
+                data-target-id="${item.id}"
+                ${isChecked ? 'checked' : ''}
+                class="granular-switch sr-only"
+              />
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+            </span>
+          `;
+          granularTogglesList.appendChild(row);
+        });
+
+        // Liaison bidirectionnelle
+        document.querySelectorAll('.granular-switch').forEach(sw => {
+          sw.addEventListener('change', (e) => {
+            const targetId = e.target.getAttribute('data-target-id');
+            const targetCheckbox = document.getElementById(targetId);
+            const itemObj = consentItems.find(i => i.id === targetId);
+            if (targetCheckbox) {
+              targetCheckbox.checked = e.target.checked;
+              syncCataloguesParent();
+              syncPartnersParent();
+              postUnsubscribeReasonBox.classList.add('hidden');
+              refreshPostValidationModules(
+                `${e.target.checked ? 'Activation' : 'Retrait'} : ${itemObj ? itemObj.label.split(' (')[0] : targetId}`
+              );
+              showBanner(
+                'warning',
+                'Préférence modifiée avec effet immédiat',
+                'Votre choix granulaire a été synchronisé et consigné dans le journal de preuve horodaté.'
+              );
+            }
+          });
+        });
+      }
+
+      // 2.4 Validation du formulaire principal
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const emailVal = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!emailVal || !emailRegex.test(emailVal)) {
+          emailError.classList.remove('hidden');
+          emailInput.classList.add('border-berry', 'bg-berryLight/50');
+          emailInput.focus();
+          showBanner(
+            'error',
+            'Adresse e-mail requise ou invalide',
+            'Veuillez indiquer une adresse e-mail valide afin de pouvoir enregistrer et horodater vos choix.'
+          );
+          return;
+        }
+
+        emailError.classList.add('hidden');
+        emailInput.classList.remove('border-berry', 'bg-berryLight/50');
+
+        currentProofId = generateProofId();
+        auditHistory = [];
+        postUnsubscribeReasonBox.classList.add('hidden');
+        postSection.classList.remove('hidden');
+        refreshPostValidationModules('Validation initiale du formulaire');
+        triggerFestiveSparkles();
+
+        const activeCount = consentItems.filter(item => document.getElementById(item.id)?.checked).length;
+
+        if (activeCount === 0) {
+          showBanner(
+            'success',
+            'Préférences enregistrées (aucun envoi marketing activé)',
+            'Conformément à votre liberté de choix, aucun e-mail publicitaire ne vous sera envoyé. Le journal de preuve ci-dessous atteste de votre refus.'
+          );
+        } else {
+          showBanner(
+            'success',
+            `Préférences enregistrées (${activeCount} rubrique${activeCount > 1 ? 's' : ''} activée${activeCount > 1 ? 's' : ''})`,
+            'Consultez ci-dessous votre reçu horodaté (Art. 7.1) et testez le centre de retrait granulaire (Art. 7.3).'
+          );
+        }
+
+        postSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      emailInput.addEventListener('input', () => {
+        if (!emailError.classList.contains('hidden')) {
+          emailError.classList.add('hidden');
+          emailInput.classList.remove('border-berry', 'bg-berryLight/50');
+        }
+      });
+
+      // 2.5 Rythme de contact modéré
+      freqRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (!postSection.classList.contains('hidden')) {
+            refreshPostValidationModules(`Rythme : ${getSelectedFreqLabel()}`);
+            showBanner(
+              'warning',
+              'Fréquence de contact mise à jour',
+              `Nouveau rythme enregistré : ${getSelectedFreqLabel()}.`
+            );
+          }
+        });
+      });
+
+      // 2.6 Retrait total en un clic (modèle The Guardian)
+      unsubscribeAllBtn.addEventListener('click', () => {
+        optCatalogues.checked = false;
+        optCatalogues.indeterminate = false;
+        subCatalogues.forEach(cb => { cb.checked = false; });
+        optPromos.checked = false;
+        optEnquetes.checked = false;
+        optLego.checked = false;
+        optAutresPartenaires.checked = false;
+        optAutresPartenaires.indeterminate = false;
+        subPartners.forEach(cb => { cb.checked = false; });
+        freqRadios[0].checked = true;
+        updateLiveSummary();
+
+        refreshPostValidationModules('RETRAIT TOTAL EN UN CLIC');
+        postUnsubscribeReasonBox.classList.remove('hidden');
+        reasonThanks.classList.add('hidden');
+        document.querySelectorAll('.reason-chip').forEach(c => {
+          c.classList.remove('bg-pineLight', 'border-pine', 'text-pine', 'font-semibold');
+        });
+
+        showBanner(
+          'warning',
+          'Désinscription totale effectuée immédiatement',
+          'Tous vos consentements marketing et partenaires ont été retirés aussi facilement qu’ils avaient été donnés.'
+        );
+      });
+
+      // Retour facultatif après désinscription (non bloquant)
+      document.querySelectorAll('.reason-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.reason-chip').forEach(c => {
+            c.classList.remove('bg-pineLight', 'border-pine', 'text-pine', 'font-semibold');
+          });
+          chip.classList.add('bg-pineLight', 'border-pine', 'text-pine', 'font-semibold');
+          reasonThanks.classList.remove('hidden');
+          if (!postSection.classList.contains('hidden')) {
+            refreshPostValidationModules(`Motif facultatif : ${chip.textContent}`);
+          }
+        });
+      });
+
+      // 2.7 Téléchargement du reçu probatoire en JSON (Accountability Art. 7.1)
+      downloadProofBtn.addEventListener('click', () => {
+        if (!currentProofId) return;
+        const payload = {
+          responsable_traitement: 'Ludikids SA (BCE 0412.345.678 — Liège, Belgique)',
+          id_preuve: currentProofId,
+          date_export: new Date().toISOString(),
+          titulaire: {
+            email: emailInput.value.trim(),
+            prenom: firstNameInput.value.trim() || null
+          },
+          base_legale_marketing: 'Consentement explicite (Art. 6.1.a RGPD)',
+          rythme_contact: getSelectedFreqLabel(),
+          finalites: consentItems.map(item => ({
+            id: item.id,
+            libelle: item.label,
+            groupe: item.group,
+            statut: document.getElementById(item.id)?.checked ? 'CONSENTI' : 'NON_CONSENTI'
+          })),
+          cgv_compte_client_contrat: optCgv.checked ? 'ACCEPTEES' : 'NON_DEMANDE',
+          historique_horodate: auditHistory
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentProofId}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+</html>
