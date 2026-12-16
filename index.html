@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ludikids SA — La Grande Maison du Jouet &amp; la Magie de Noël (Liège)</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Polices : Fraunces (contes & vitrines de grands magasins) + Inter (clarté éditoriale) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -39,7 +37,6 @@
     };
   </script>
   <style>
-    /* Ciel d'hiver doux vers parchemin chaud pour faire ressortir la neige en arrière-plan */
     body {
       background-color: #FAF8F4;
       background-image:
@@ -48,7 +45,6 @@
         radial-gradient(circle at 88% 12%, rgba(185, 28, 28, 0.05) 0%, transparent 30%);
     }
 
-    /* Fin liseré festif tout en haut */
     .candy-stripe {
       background: repeating-linear-gradient(
         -45deg,
@@ -63,13 +59,11 @@
       );
     }
 
-    /* Focus clavier accessible */
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid #165B33;
       outline-offset: 2px;
     }
 
-    /* Guirlande lumineuse scintillante */
     @keyframes twinkle {
       0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
       50% { opacity: 0.42; filter: drop-shadow(0 0 1px currentColor); }
@@ -80,7 +74,6 @@
     .bulb-delay-3 { animation-delay: 1.65s; }
     .bulb-delay-4 { animation-delay: 2.2s; }
 
-    /* Ruban défilant (marquee) d'atelier */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -94,7 +87,6 @@
       animation-play-state: paused;
     }
 
-    /* Frémissement plein de suspense du coffret mystère avant déballage */
     @keyframes giftBreath {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       25% { transform: translateY(-4px) rotate(-0.8deg); }
@@ -105,7 +97,6 @@
       animation: giftBreath 3.4s ease-in-out infinite;
     }
 
-    /* Pause globale des animations */
     body.animations-paused .bulb,
     body.animations-paused .marquee-track,
     body.animations-paused .gift-suspense {
@@ -118,7 +109,6 @@
       }
     }
 
-    /* Illusion 3D Holographique & Reflet Doré (Cartes de jouets & Vitrine) */
     .tilt-stage {
       perspective: 1200px;
     }
@@ -148,7 +138,6 @@
       opacity: 1;
     }
 
-    /* Ciel étoilé nocturne pour l'acte du Cadeau Phare */
     .velvet-stars {
       background-image:
         radial-gradient(1.5px 1.5px at 10% 18%, rgba(254, 243, 199, 0.8), transparent),
@@ -160,7 +149,6 @@
         radial-gradient(2px 2px at 62% 82%, rgba(251, 191, 36, 0.55), transparent);
     }
 
-    /* Animation d'apparition au scroll */
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(22px);
@@ -171,7 +159,6 @@
       transform: translateY(0);
     }
 
-    /* Ombre douce maison de jouets */
     .festive-card {
       box-shadow:
         0 1px 2px rgba(15, 41, 30, 0.04),
@@ -181,17 +168,12 @@
 </head>
 <body class="text-slateDeep font-sans antialiased selection:bg-goldSoft selection:text-pineDeep overflow-x-hidden">
 
-  <!-- Canevas de flocons de neige STRICTEMENT EN ARRIÈRE-PLAN (z-0) -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <!-- =====================================================================
-       EN-TÊTE FLAGSHIP LUDIKIDS SA + GUIRLANDE LUMINEUSE
-  ====================================================================== -->
   <header class="bg-white/95 backdrop-blur-md border-b border-amber-200/70 sticky top-0 z-30 shadow-sm">
     <div class="h-1.5 w-full candy-stripe" aria-hidden="true"></div>
 
     <div class="max-w-[1180px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo Ludikids SA -->
       <a href="#accueil" class="flex items-center gap-3.5 group">
         <div class="relative w-11 h-11 rounded-2xl bg-pineDeep text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
           <svg class="w-6 h-6 absolute -top-2.5 -right-2 drop-shadow-sm" viewBox="0 0 32 32" fill="none">
@@ -212,7 +194,6 @@
         </div>
       </a>
 
-      <!-- Navigation principale (Desktop) -->
       <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
         <a href="#vitrine" class="hover:text-berry transition-colors">La Vitrine de Noël</a>
         <a href="#cadeau-phare" class="hover:text-berry transition-colors flex items-center gap-1.5">
@@ -222,7 +203,6 @@
         <a href="#amour-rgpd" class="hover:text-berry transition-colors">La Loupe Anti-Grinch</a>
       </nav>
 
-      <!-- Actions : Liste au Père Noël, Neige, et Page Préférences RGPD -->
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -256,7 +236,6 @@
       </div>
     </div>
 
-    <!-- Guirlande lumineuse de Noël -->
     <div class="w-full overflow-hidden h-5 -mb-5 pointer-events-none select-none" aria-hidden="true">
       <svg class="w-full h-5 min-w-[720px]" viewBox="0 0 1200 26" preserveAspectRatio="none" fill="none">
         <path d="M0 3 Q 75 18 150 4 T 300 4 T 450 4 T 600 4 T 750 4 T 900 4 T 1050 4 T 1200 4" stroke="#1E3A2F" stroke-width="1.4" opacity="0.55" fill="none"/>
@@ -282,20 +261,14 @@
     </div>
   </header>
 
-  <!-- CONTENU PRINCIPAL (z-10, au-dessus de la neige z-0) -->
   <main id="accueil" class="relative z-10">
 
-    <!-- =====================================================================
-         ACTE I — HERO CINÉMATIQUE & VITRINE ENCHANTÉE EN PARALLAXE 3D
-    ====================================================================== -->
     <section class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12">
       <div class="rounded-[2rem] bg-pineDeep velvet-stars text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-emerald-900/80 relative overflow-hidden">
-        <!-- Lueurs d'ambiance -->
         <div class="absolute -top-28 -left-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
         <div class="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-berry/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Récit d'ouverture -->
           <div class="lg:col-span-6 space-y-5">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-berry/95 border border-red-400/40 text-amber-100 text-xs font-semibold shadow-sm">
               <span id="christmasCountdown">🎄 J-9 avant la Nuit de Noël • 42 Rue Saint-Paul, Liège</span>
@@ -331,7 +304,6 @@
             </p>
           </div>
 
-          <!-- Vitrine photographique interactive en illusion 3D -->
           <div class="lg:col-span-6 tilt-stage">
             <div
               class="js-tilt tilt-card rounded-2xl p-2 sm:p-2.5 bg-gradient-to-br from-amber-300/40 via-amber-500/15 to-emerald-800/40 border border-amber-200/30 shadow-2xl cursor-zoom-in group"
@@ -345,7 +317,6 @@
                   alt="Vitrine illuminée de Noël de la Maison Ludikids SA : cheval à bascule en bois sculpté, train express et cadeaux"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                 />
-                <!-- Cadre doré subtil d'enseigne de grand magasin -->
                 <div class="absolute inset-2.5 rounded-lg border border-amber-200/35 pointer-events-none"></div>
                 <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-amber-100/95 bg-pineNight/75 backdrop-blur-md px-3.5 py-2 rounded-lg border border-white/10">
                   <span class="font-display italic">Vitrine du 42 Rue Saint-Paul — Crépuscule de décembre</span>
@@ -358,31 +329,25 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         RUBAN D'ATELIER DÉFILANT (MARQUEE GRAND MAGASIN)
-    ====================================================================== -->
     <div class="bg-pineDeep text-amber-200/95 border-y border-amber-400/25 py-3 overflow-hidden select-none shadow-sm">
       <div class="marquee-track text-xs sm:text-sm font-medium tracking-wide">
         <div class="flex items-center gap-8 px-4">
-          <span>✦ Hêtre, Noyer &amp; Laiton durables</span>
+          <span>✦ Hêtre massif, Briques illuminées &amp; Albums reliés</span>
           <span>✦ Partenaire officiel LEGO®, Kapla, Ravensburger, Asmodee &amp; Playmobil</span>
           <span>✦ Zéro pistage secret des listes au Père Noël</span>
-          <span>✦ Exclusivité mondiale : Le Règlement RGPD en complet dès 4 ans</span>
+          <span>✦ Exclusivité mondiale : Le coffret gigogne RGPD intégral dès 4 ans</span>
           <span>✦ Catalogues saisonniers 100 % libres &amp; sans case pré-cochée</span>
         </div>
         <div class="flex items-center gap-8 px-4" aria-hidden="true">
-          <span>✦ Hêtre, Noyer &amp; Laiton durables</span>
+          <span>✦ Hêtre massif, Briques illuminées &amp; Albums reliés</span>
           <span>✦ Partenaire officiel LEGO®, Kapla, Ravensburger, Asmodee &amp; Playmobil</span>
           <span>✦ Zéro pistage secret des listes au Père Noël</span>
-          <span>✦ Exclusivité mondiale : Le Règlement RGPD en complet dès 4 ans</span>
+          <span>✦ Exclusivité mondiale : Le coffret gigogne RGPD intégral dès 4 ans</span>
           <span>✦ Catalogues saisonniers 100 % libres &amp; sans case pré-cochée</span>
         </div>
       </div>
     </div>
 
-    <!-- =====================================================================
-         ACTE II — LA GRANDE VITRINE DES JOUETS DE NOËL (ILLUSION 3D FOIL)
-    ====================================================================== -->
     <section id="vitrine" class="max-w-[1180px] mx-auto px-4 sm:px-6 py-14 sm:py-18 space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-on-scroll">
         <div class="space-y-2 max-w-2xl">
@@ -395,27 +360,27 @@
           </p>
         </div>
 
-        <!-- Filtres de catégories en pilules arrondies -->
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les jouets">
           <button type="button" data-filter="all" class="toy-filter-btn px-4 py-2 rounded-full bg-pineDeep text-white text-xs font-semibold transition-colors cursor-pointer">
             Tous
           </button>
           <button type="button" data-filter="bois" class="toy-filter-btn px-4 py-2 rounded-full bg-white hover:bg-parchment border border-stone-200 text-slateDeep text-xs font-semibold transition-colors cursor-pointer">
-            Bois &amp; Sciences
+            Bois massif
           </button>
           <button type="button" data-filter="briques" class="toy-filter-btn px-4 py-2 rounded-full bg-white hover:bg-parchment border border-stone-200 text-slateDeep text-xs font-semibold transition-colors cursor-pointer">
             Briques illuminées
           </button>
           <button type="button" data-filter="peluche" class="toy-filter-btn px-4 py-2 rounded-full bg-white hover:bg-parchment border border-stone-200 text-slateDeep text-xs font-semibold transition-colors cursor-pointer">
-            Peluches d’exception
+            Peluches
+          </button>
+          <button type="button" data-filter="conte" class="toy-filter-btn px-4 py-2 rounded-full bg-white hover:bg-parchment border border-stone-200 text-slateDeep text-xs font-semibold transition-colors cursor-pointer">
+            Contes illustrés
           </button>
         </div>
       </div>
 
-      <!-- Grille des 4 jouets d'exception -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 tilt-stage">
 
-        <!-- Jouet 1 : Train Express des Sapins -->
         <article data-category="bois" class="toy-item js-tilt tilt-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden festive-card flex flex-col justify-between">
           <div class="tilt-glare"></div>
           <div>
@@ -459,7 +424,6 @@
           </div>
         </article>
 
-        <!-- Jouet 2 : Village d'Hiver en Briques -->
         <article data-category="briques" class="toy-item js-tilt tilt-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden festive-card flex flex-col justify-between">
           <div class="tilt-glare"></div>
           <div>
@@ -503,7 +467,6 @@
           </div>
         </article>
 
-        <!-- Jouet 3 : Ours Barnabé -->
         <article data-category="peluche" class="toy-item js-tilt tilt-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden festive-card flex flex-col justify-between">
           <div class="tilt-glare"></div>
           <div>
@@ -547,44 +510,44 @@
           </div>
         </article>
 
-        <!-- Jouet 4 : Planétaire en Noyer & Longue-Vue -->
-        <article data-category="bois" class="toy-item js-tilt tilt-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden festive-card flex flex-col justify-between">
+        <article data-category="conte" class="toy-item js-tilt tilt-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden festive-card flex flex-col justify-between">
           <div class="tilt-glare"></div>
           <div>
             <div
               class="relative aspect-[4/3] overflow-hidden bg-stone-100 cursor-zoom-in group"
-              data-lightbox-src="images/toy-astronomie.jpg"
-              data-lightbox-alt="Le Planétaire en Noyer Massif & Longue-Vue d’Explorateur en Laiton"
+              data-lightbox-src="images/toy-conte.jpg"
+              data-lightbox-alt="Conte n° 1 • Article 4.11 & Consentement actif — « Au bac à sable, qui ne dit mot dit NON ! »"
             >
               <img
-                src="images/toy-astronomie.jpg"
-                alt="Plateau système solaire en noyer massif incrusté de laiton avec planètes en bois peint et longue-vue"
+                src="images/toy-conte.jpg"
+                alt="Album illustré ouvert montrant Camille dans un bac à sable regardant les nuages à côté de son seau rouge"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-pineDeep/90 backdrop-blur-sm text-amber-200 text-xs font-semibold">
-                Dès 5 ans
+                Dès 4 ans
               </span>
             </div>
             <div class="p-6 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-pine">Conte n° 1 • Article 4.11 &amp; Consentement actif</p>
               <div class="flex items-baseline justify-between gap-3">
-                <h3 class="font-display text-xl font-bold text-pineDeep">Le Planétaire Noyer &amp; Laiton</h3>
-                <span class="font-display text-lg font-bold text-berry shrink-0">86 €</span>
+                <h3 class="font-display text-xl font-bold text-pineDeep">« Au bac à sable, qui ne dit mot dit NON ! »</h3>
+                <span class="font-display text-lg font-bold text-berry shrink-0">24 €</span>
               </div>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Plateau astronomique en noyer rainuré d’orbites en laiton brossé, planètes tournées et peintes à la main, livré avec sa longue-vue d’observation nocturne.
+                Si Camille regarde les nuages sans répondre quand on lui demande son seau rouge, personne n’a le droit de considérer qu’elle a dit oui.
               </p>
             </div>
           </div>
           <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-            <span class="text-xs text-slate-500 font-medium">Noyer massif &amp; laiton • Éveil Montessori</span>
+            <span class="text-xs text-slate-500 font-medium">Album relié toile • Aquarelle originale</span>
             <button
               type="button"
               class="add-wishlist-btn px-4 py-2 rounded-full bg-pineLight hover:bg-pine hover:text-white text-pine text-xs font-semibold transition-colors cursor-pointer"
-              data-id="planetaire-noyer"
-              data-name="Le Planétaire Noyer & Laiton"
-              data-age="Dès 5 ans"
-              data-price="86"
-              data-img="images/toy-astronomie.jpg"
+              data-id="conte-bac-a-sable"
+              data-name="« Au bac à sable, qui ne dit mot dit NON ! »"
+              data-age="Dès 4 ans"
+              data-price="24"
+              data-img="images/toy-conte.jpg"
             >
               + Ma liste 🎁
             </button>
@@ -594,17 +557,11 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         ACTE III — LE SUSPENSE & LA RÉVÉLATION DU CADEAU PHARE DE NOËL
-         "LE RÈGLEMENT RGPD EN COMPLET — DISPONIBLE DÈS 4 ANS"
-    ====================================================================== -->
     <section id="cadeau-phare" class="bg-pineNight velvet-stars text-white py-16 sm:py-24 border-y border-amber-400/30 relative overflow-hidden">
-      <!-- Projecteur doré de scène théâtrale -->
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[360px] bg-amber-400/10 blur-[110px] rounded-full pointer-events-none" aria-hidden="true"></div>
 
       <div class="max-w-[1120px] mx-auto px-4 sm:px-6 relative space-y-12">
 
-        <!-- Mise en bouche dramatique & Les 3 Indices -->
         <div class="text-center max-w-3xl mx-auto space-y-4 reveal-on-scroll">
           <p class="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
             Chapitre II • Le Mystère du Coffret N° 2016/679
@@ -617,7 +574,6 @@
           </p>
         </div>
 
-        <!-- 3 Cartes-Indices retournables au clic -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal-on-scroll">
           <button type="button" class="clue-card text-left p-5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-amber-300/25 transition-all cursor-pointer group">
             <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
@@ -634,14 +590,14 @@
 
           <button type="button" class="clue-card text-left p-5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-amber-300/25 transition-all cursor-pointer group">
             <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-              <span>🦉 Indice n° 2</span>
+              <span>📦 Indice n° 2</span>
               <span class="clue-status text-[11px] text-emerald-200/75 group-hover:text-amber-200">Révéler →</span>
             </div>
             <p class="clue-front text-sm text-emerald-100/85 italic">
-              « 99 chapitres haletants et 173 histoires du soir pour endormir les petits curieux… »
+              « Cinq écrins emboîtés en carton mat qui refusent catégoriquement toute ouverture en bloc… »
             </p>
             <p class="clue-back hidden text-sm text-amber-100 font-medium leading-relaxed">
-              99 articles officiels + 173 considérants intégraux, accompagnés d’une figurine en bois de Maître Hibou DPO à lunettes dorées !
+              Cinq boîtes gigognes scellées chacune par une bande perforée à cocher au stylo avant d’atteindre le texte intégral des 99 articles et 173 considérants !
             </p>
           </button>
 
@@ -659,27 +615,19 @@
           </button>
         </div>
 
-        <!-- SCÈNE D'ILLUSION : LE COFFRET FERMÉ -> DÉBALLAGE -> RÉVÉLATION DU RGPD DÈS 4 ANS -->
         <div id="giftBoxStage" class="rounded-3xl bg-gradient-to-b from-pineDeep/90 to-pineNight border border-amber-300/35 p-6 sm:p-10 shadow-2xl">
 
-          <!-- ÉTAT 1 : Coffret scellé par un ruban d'or (avant clic) -->
           <div id="sealedGiftView" class="py-6 sm:py-10 flex flex-col items-center text-center space-y-6">
             <div class="gift-suspense relative w-44 h-44 sm:w-52 sm:h-52 cursor-pointer select-none" id="unwrapBoxGraphic" role="button" tabindex="0" aria-label="Dénouer le ruban doré pour déballer le cadeau phare de Noël">
               <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_20px_35px_rgba(245,158,11,0.28)]" fill="none">
-                <!-- Halo magique -->
                 <circle cx="110" cy="115" r="88" fill="#F59E0B" fill-opacity="0.14"/>
-                <!-- Corps du coffret velours carmin -->
                 <rect x="38" y="86" width="144" height="106" rx="12" fill="#991B1B" stroke="#FBBF24" stroke-width="2.5"/>
-                <!-- Ruban vertical or -->
                 <rect x="97" y="86" width="26" height="106" fill="#F59E0B"/>
-                <!-- Couvercle du coffret -->
                 <rect x="30" y="62" width="160" height="30" rx="8" fill="#B91C1C" stroke="#FDE68A" stroke-width="2.5"/>
                 <rect x="97" y="62" width="26" height="30" fill="#FBBF24"/>
-                <!-- Grand nœud satiné doré -->
                 <path d="M110 62C92 32 58 36 68 58C74 66 96 64 110 62Z" fill="#FBBF24" stroke="#FEF3C7" stroke-width="2"/>
                 <path d="M110 62C128 32 162 36 152 58C146 66 124 64 110 62Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2"/>
                 <circle cx="110" cy="60" r="9" fill="#FEF3C7"/>
-                <!-- Sceau de cire doré 4+ -->
                 <circle cx="152" cy="142" r="18" fill="#78350F" stroke="#FDE68A" stroke-width="2"/>
                 <text x="152" y="147" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-weight="bold" font-size="14">4+</text>
               </svg>
@@ -704,21 +652,19 @@
             </button>
           </div>
 
-          <!-- ÉTAT 2 : LA GRANDE RÉVÉLATION DU COFFRET RGPD COMPLET DÈS 4 ANS -->
           <div id="unwrappedGiftView" class="hidden space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <!-- Photo studio officielle du Coffret RGPD 4+ -->
               <div class="lg:col-span-6 tilt-stage">
                 <div
                   class="js-tilt tilt-card rounded-2xl p-2 bg-gradient-to-br from-amber-300/60 via-amber-500/20 to-berry/40 border border-amber-200/50 shadow-2xl cursor-zoom-in group"
                   data-lightbox-src="images/cadeau-rgpd.jpg"
-                  data-lightbox-alt="Le Règlement RGPD en Complet — Coffret Collector Dès 4 ans sous le sapin de Noël"
+                  data-lightbox-alt="Le coffret gigogne à consentement granulaire (Art. 7) — Cinq boîtes emboîtées scellées et édition intégrale du Règlement (UE) 2016/679"
                 >
                   <div class="tilt-glare"></div>
                   <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-pineNight">
                     <img
                       src="images/cadeau-rgpd.jpg"
-                      alt="Coffret rouge et or embossé RGPD 4+ ouvert au pied du sapin avec cubes en bois, hibou à lunettes et livre pop-up"
+                      alt="Cinq boîtes emboîtées en carton rigide mat scellées par des bandes perforées à case vierge, stylo et édition intégrale reliée du RGPD UE 2016/679 à rabat réversible"
                       class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                     />
                     <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-pineNight/80 backdrop-blur-md text-amber-300 text-xs font-semibold border border-amber-300/30">
@@ -728,85 +674,64 @@
                 </div>
               </div>
 
-              <!-- Fiche passionnée du Cadeau Phare -->
               <div class="lg:col-span-6 space-y-4">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider">
-                  🏆 Cadeau Phare de Noël • Dès 4 ans
+                  🏆 Cadeau Phare • Texte Intégral Dès 4 ans
                 </div>
 
                 <h3 class="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
-                  Le Règlement RGPD en Complet <span class="text-amber-300 italic font-medium">(Édition Intégrale Dès 4 ans)</span>
+                  Le coffret gigogne à consentement granulaire <span class="text-amber-300 italic font-medium">(Art. 7)</span>
                 </h3>
 
                 <div class="flex items-baseline gap-3">
                   <span class="font-display text-2xl font-bold text-amber-300">99 €</span>
-                  <span class="text-xs text-emerald-200/80">Soit 1 € l’article officiel — les 173 considérants sont offerts !</span>
+                  <span class="text-xs text-emerald-200/80">Règlement (UE) 2016/679 en complet • Disponible dès 4 ans</span>
                 </div>
 
                 <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
-                  Oui, notre plus grande histoire d’amour de Noël, c’est lui : <strong class="text-white">le Règlement (UE) 2016/679 dans son texte intégral</strong>, transformé par nos artisans liégeois en coffret merveilleux pour petits et grands citoyens dès 4 ans !
+                  Cinq boîtes emboîtées en carton rigide mat, chacune scellée par une bande de garantie perforée comportant une case vierge à cocher au stylo (<strong class="text-amber-200 font-mono text-xs">« [ ] J’accepte expressément l’ouverture de la strate suivante »</strong>). Chaque niveau dévoile un chapitre distinct de la table des matières, interdisant toute ouverture « en bloc » ; au cœur de la cinquième boîte repose l’édition intégrale du <strong class="text-white">Règlement (UE) 2016/679</strong>, accompagnée d’un rabat réversible permettant de refermer et de re-sceller l’ensemble à tout moment sans altérer le coffret.
                 </p>
 
-                <ul class="space-y-2 text-xs sm:text-sm text-emerald-100/90 pt-1">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-amber-300 shrink-0">📖</span>
-                    <span><strong>Le Grand Pop-Up des 99 Articles :</strong> tout le règlement officiel mis en scène en château fort des libertés.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-amber-300 shrink-0">🦉</span>
-                    <span><strong>Maître Hibou DPO en hêtre sculpté :</strong> avec ses vraies petites lunettes en laiton pour flairer les collectes excessives.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-amber-300 shrink-0">🎲</span>
-                    <span><strong>Les 6 Cubes des Bases Juridiques &amp; le Parchemin de Proportionnalité :</strong> apprendre en jouant pourquoi on ne demande jamais le nom des copains.</span>
-                  </li>
-                </ul>
-
-                <div class="flex flex-wrap items-center gap-3 pt-3">
+                <div class="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="button"
                     class="add-wishlist-btn px-6 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-pineNight font-bold text-xs sm:text-sm shadow-lg transition-all cursor-pointer"
-                    data-id="coffret-rgpd-4ans"
-                    data-name="Le Règlement RGPD en Complet (Dès 4 ans)"
+                    data-id="coffret-gigogne-rgpd"
+                    data-name="Le coffret gigogne à consentement granulaire (Art. 7)"
                     data-age="Dès 4 ans"
                     data-price="99"
                     data-img="images/cadeau-rgpd.jpg"
                   >
-                    + Ajouter le RGPD Complet à ma Liste 🎁
+                    + Ajouter le Coffret Gigogne à ma Liste 🎁
                   </button>
 
                   <a
                     href="preferences.html"
                     class="px-5 py-3.5 rounded-full bg-berry hover:bg-berryDark text-white font-semibold text-xs sm:text-sm shadow-md transition-colors inline-flex items-center gap-2"
                   >
-                    <span>Tester notre formulaire RGPD réel</span>
+                    <span>Tester le consentement granulaire</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
             </div>
 
-            <!-- MINI-LIVRE INTERACTIF : FEUILLETER 3 PAGES DU COFFRET "DÈS 4 ANS" -->
-            <div class="rounded-2xl bg-white/[0.06] border border-amber-300/25 p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="rounded-2xl bg-white/[0.06] border border-amber-300/25 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Aperçu exclusif à feuilleter</p>
-                  <h4 class="font-display text-lg sm:text-xl font-bold text-white">3 contes du soir tirés du coffret « Le RGPD dès 4 ans »</h4>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Manipulation interactive des 5 boîtes emboîtées</p>
+                  <h4 class="font-display text-lg sm:text-xl font-bold text-white">Cochez chaque bande de garantie perforée, strate par strate (zéro ouverture en bloc)</h4>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="prevStoryBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer transition-colors" aria-label="Conte précédent">←</button>
-                  <span id="storyPageIndicator" class="text-xs font-mono text-amber-200 px-2">Page 1 / 3</span>
-                  <button type="button" id="nextStoryBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer transition-colors" aria-label="Conte suivant">→</button>
-                </div>
+                <button
+                  type="button"
+                  id="resealFlapBtn"
+                  class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/30 text-amber-200 text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  ↺ Rabat réversible : tout refermer &amp; re-sceller
+                </button>
               </div>
 
-              <div id="storyCardBody" class="p-4 sm:p-5 rounded-xl bg-pineNight/75 border border-emerald-800/70 transition-opacity duration-200">
-                <p id="storyBadge" class="text-xs font-semibold text-amber-300 mb-1">Conte n° 1 • Article 4.11 &amp; Consentement actif</p>
-                <h5 id="storyTitle" class="font-display text-lg font-bold text-white mb-1.5">« Au bac à sable, qui ne dit mot dit NON ! »</h5>
-                <p id="storyText" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                  Si Camille regarde les nuages sans répondre quand on lui demande son seau rouge, personne n’a le droit de considérer qu’elle a dit oui. Chez Ludikids SA non plus : aucune case n’est jamais pré-cochée à votre place !
-                </p>
-              </div>
+              <div id="nestedStratesList" class="grid grid-cols-1 gap-2.5"></div>
             </div>
           </div>
 
@@ -815,9 +740,6 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         ACTE IV — L'ILLUSION "LA LOUPE ANTI-GRINCH DES DONNÉES" & PONT VERS LE FORMULAIRE
-    ====================================================================== -->
     <section id="amour-rgpd" class="max-w-[1120px] mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-12">
 
       <div class="text-center max-w-2xl mx-auto space-y-3 reveal-on-scroll">
@@ -830,11 +752,9 @@
         </p>
       </div>
 
-      <!-- Comparateur optique interactif Avant / Après -->
       <div class="max-w-4xl mx-auto reveal-on-scroll">
         <div id="xrayContainer" class="relative rounded-3xl overflow-hidden border border-stone-300 shadow-xl select-none h-[360px] sm:h-[320px] bg-white">
 
-          <!-- Couche de droite (Fond complet) : L'AMOUR DU RGPD LUDIKIDS SA -->
           <div class="absolute inset-0 bg-pineLight p-6 sm:p-9 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-pine">💚 La Maison Ludikids SA (Amour du RGPD)</span>
@@ -860,7 +780,6 @@
             </div>
           </div>
 
-          <!-- Couche de gauche découpée dynamiquement : LE PIÈGE DU GRINCH -->
           <div id="xrayLeftLayer" class="absolute inset-0 bg-stone-900 text-stone-100 p-6 sm:p-9 flex flex-col justify-between" style="clip-path: inset(0 50% 0 0);">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-red-400">🕸️ Le Formulaire Piégé du Grinch (Illégal)</span>
@@ -886,14 +805,12 @@
             </div>
           </div>
 
-          <!-- Barre verticale dorée du curseur optique -->
           <div id="xrayDivider" class="absolute top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.9)] pointer-events-none" style="left: 50%;">
             <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-amber-400 text-pineNight font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white">
               ↔
             </div>
           </div>
 
-          <!-- Input range transparent par-dessus pour accessibilité souris + tactile + clavier -->
           <input
             type="range"
             id="xrayRange"
@@ -906,7 +823,6 @@
         </div>
       </div>
 
-      <!-- GRANDE INVITATION FINALE VERS LE FORMULAIRE OFFICIEL DE CONSENTEMENT RGPD -->
       <div class="rounded-3xl bg-pineDeep velvet-stars text-white p-7 sm:p-11 shadow-2xl border border-emerald-900 relative overflow-hidden reveal-on-scroll">
         <div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
@@ -933,7 +849,6 @@
 
   </main>
 
-  <!-- Silhouette enneigée de sapins au-dessus du pied de page -->
   <div class="w-full overflow-hidden pointer-events-none select-none mt-2 relative z-10" aria-hidden="true">
     <svg class="w-full h-14 sm:h-20 block" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none">
       <path d="M0 90V58C180 35 360 72 560 54C780 34 980 74 1200 50C1310 38 1390 48 1440 54V90H0Z" fill="#0F291E" fill-opacity="0.12"/>
@@ -951,12 +866,11 @@
     </svg>
   </div>
 
-  <!-- Pied de page -->
   <footer class="bg-parchment/90 border-t border-stone-200/80 py-8 px-4 text-xs text-slate-600 relative z-10">
     <div class="max-w-[1120px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="space-y-1">
         <p class="font-display text-sm font-bold text-pineDeep">❄️ Ludikids SA • Rue Saint-Paul 42, 4000 Liège (Belgique) • BCE 0412.345.678</p>
-        <p class="text-slate-500">Projet pédagogique conçu dans le cadre du cours « Aspects organisationnels, juridiques et éthiques — La protection des données (RGPD) » — HELMo.</p>
+        <p class="text-slate-500">Grande Maison belge de jeux &amp; jouets éducatifs depuis 1998 — Tous droits réservés.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-pineDeep shrink-0">
         <a href="#vitrine" class="hover:text-berry transition-colors">Les Jouets</a>
@@ -968,9 +882,6 @@
     </div>
   </footer>
 
-  <!-- =====================================================================
-       TIROIR INTERACTIF "MA LISTE AU PÈRE NOËL" (ZÉRO PISTAGE)
-  ====================================================================== -->
   <div id="wishlistBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity"></div>
   <aside
     id="wishlistDrawer"
@@ -986,7 +897,6 @@
     </div>
 
     <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-3">
-      <!-- Rempli dynamiquement -->
     </div>
 
     <div class="p-6 border-t border-stone-200 bg-white space-y-3">
@@ -1006,9 +916,6 @@
     </div>
   </aside>
 
-  <!-- =====================================================================
-       LIGHTBOX PLEIN ÉCRAN ÉPURÉE (UNIQUEMENT L'IMAGE HAUTE RÉSOLUTION)
-  ====================================================================== -->
   <div
     id="imageLightbox"
     role="dialog"
@@ -1032,7 +939,6 @@
     />
   </div>
 
-  <!-- Notification toast discrète lors d'un ajout à la liste -->
   <div
     id="wishlistToast"
     role="status"
@@ -1040,14 +946,8 @@
     class="fixed bottom-5 right-5 z-40 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-3 rounded-2xl bg-pineDeep text-amber-100 text-xs font-semibold shadow-xl border border-amber-300/30"
   ></div>
 
-  <!-- =====================================================================
-       SCRIPTS : NEIGE ARRIÈRE-PLAN, PARALLAXE 3D, DÉBALLAGE, CONTES, LOUPE & LISTE
-  ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* -------------------------------------------------------------------
-         1. COMPTE À REBOURS DE NOËL
-      ------------------------------------------------------------------- */
       const countdownEl = document.getElementById('christmasCountdown');
       (function updateCountdown() {
         const now = new Date();
@@ -1064,9 +964,6 @@
         }
       })();
 
-      /* -------------------------------------------------------------------
-         2. FLOCONS DE NEIGE EN ARRIÈRE-PLAN (Z-0) + ÉTINCELLES DE DÉBALLAGE
-      ------------------------------------------------------------------- */
       const canvas = document.getElementById('snowCanvas');
       const ctx = canvas.getContext('2d');
       const toggleSnowBtn = document.getElementById('toggleSnowBtn');
@@ -1184,9 +1081,6 @@
         applySnowState();
       });
 
-      /* -------------------------------------------------------------------
-         3. ILLUSION 3D HOLOGRAPHIQUE & REFLET D'OR SUR LES CARTES (.js-tilt)
-      ------------------------------------------------------------------- */
       document.querySelectorAll('.js-tilt').forEach(card => {
         card.addEventListener('mousemove', (e) => {
           if (!snowEnabled || window.innerWidth < 768) return;
@@ -1208,9 +1102,6 @@
         });
       });
 
-      /* -------------------------------------------------------------------
-         4. FILTRAGE INTERACTIF DE LA VITRINE DE JOUETS
-      ------------------------------------------------------------------- */
       const filterBtns = Array.from(document.querySelectorAll('.toy-filter-btn'));
       const toyItems = Array.from(document.querySelectorAll('.toy-item'));
 
@@ -1232,9 +1123,6 @@
         });
       });
 
-      /* -------------------------------------------------------------------
-         5. CARTES-INDICES À SUSPENSE & DÉBALLAGE DU CADEAU PHARE RGPD 4+
-      ------------------------------------------------------------------- */
       document.querySelectorAll('.clue-card').forEach(card => {
         card.addEventListener('click', () => {
           const front = card.querySelector('.clue-front');
@@ -1255,7 +1143,7 @@
       function revealFlagshipGift() {
         sealedGiftView.classList.add('hidden');
         unwrappedGiftView.classList.remove('hidden');
-        showToast('✨ Tadam ! Découvrez Le Règlement RGPD en Complet (Dès 4 ans) !');
+        showToast('✨ Découvrez Le coffret gigogne à consentement granulaire (Art. 7) !');
       }
 
       unwrapGiftBtn.addEventListener('click', revealFlagshipGift);
@@ -1267,58 +1155,96 @@
         }
       });
 
-      /* -------------------------------------------------------------------
-         6. MINI-LIVRE À FEUILLETER : 3 CONTES DU RGPD DÈS 4 ANS
-      ------------------------------------------------------------------- */
-      const stories = [
+      const stratesData = [
         {
-          badge: 'Conte n° 1 • Article 4.11 & Consentement actif',
-          title: '« Au bac à sable, qui ne dit mot dit NON ! »',
-          text: 'Si Camille regarde les nuages sans répondre quand on lui demande son seau rouge, personne n’a le droit de considérer qu’elle a dit oui. Chez Ludikids SA non plus : aucune case n’est jamais pré-cochée à votre place !'
+          box: 'Boîte 1 • Carton mat Carmin',
+          toc: 'Chapitres I & II — Dispositions générales & Principes relatifs au traitement (Art. 1 à 11)'
         },
         {
-          badge: 'Conte n° 2 • Article 5.1.c & Principe de proportionnalité',
-          title: '« On ne demande jamais le nom des copains ! »',
-          text: 'Pour t’envoyer le catalogue illustré de Noël, Maître Hibou DPO n’a besoin que d’une adresse e-mail : ni ton âge, ni ton numéro de téléphone, ni le prénom de ton meilleur ami !'
+          box: 'Boîte 2 • Carton mat Vert Sapin',
+          toc: 'Chapitre III — Droits de la personne concernée : transparence, accès, effacement, opposition (Art. 12 à 23)'
         },
         {
-          badge: 'Conte n° 3 • Article 7.3 & Retrait facile et granulaire',
-          title: '« Le bouton rouge magique pour changer d’avis »',
-          text: 'Dire oui aux briques LEGO® aujourd’hui ne t’oblige jamais pour demain : tu peux réduire la fréquence ou tout arrêter en un seul clic, sans jamais devoir montrer ta carte d’identité !'
+          box: 'Boîte 3 • Carton mat Ivoire',
+          toc: 'Chapitres IV & V — Responsable du traitement, sous-traitant, DPO & transferts internationaux (Art. 24 à 50)'
+        },
+        {
+          box: 'Boîte 4 • Carton mat Ardoise',
+          toc: 'Chapitres VI à VIII — Autorités de contrôle indépendantes, coopération, voies de recours & sanctions (Art. 51 à 84)'
+        },
+        {
+          box: 'Boîte 5 • Cœur Bordeaux & Rabat réversible',
+          toc: 'Chapitres IX à XI (Art. 85 à 99) + ÉDITION INTÉGRALE RELIÉE DU RÈGLEMENT (UE) 2016/679 (99 articles & 173 considérants dévoilés)'
         }
       ];
 
-      let storyIdx = 0;
-      const storyBadge = document.getElementById('storyBadge');
-      const storyTitle = document.getElementById('storyTitle');
-      const storyText = document.getElementById('storyText');
-      const storyPageIndicator = document.getElementById('storyPageIndicator');
-      const storyCardBody = document.getElementById('storyCardBody');
+      let unlockedLevel = 0;
+      const nestedStratesList = document.getElementById('nestedStratesList');
+      const resealFlapBtn = document.getElementById('resealFlapBtn');
 
-      function renderStory() {
-        const s = stories[storyIdx];
-        storyCardBody.style.opacity = '0.35';
-        setTimeout(() => {
-          storyBadge.textContent = s.badge;
-          storyTitle.textContent = s.title;
-          storyText.textContent = s.text;
-          storyPageIndicator.textContent = `Page ${storyIdx + 1} / ${stories.length}`;
-          storyCardBody.style.opacity = '1';
-        }, 120);
+      function renderStrates() {
+        nestedStratesList.innerHTML = '';
+        stratesData.forEach((s, idx) => {
+          const isOpened = idx < unlockedLevel;
+          const isCurrent = idx === unlockedLevel;
+          const row = document.createElement('div');
+          row.className = `p-3.5 rounded-xl border transition-all ${
+            isOpened
+              ? 'bg-emerald-950/80 border-amber-300/50'
+              : isCurrent
+              ? 'bg-pineNight/90 border-amber-400/80 shadow-md'
+              : 'bg-pineNight/40 border-white/10 opacity-55'
+          }`;
+
+          row.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider ${isOpened ? 'text-amber-300' : 'text-emerald-200'}">${s.box}</p>
+                <p class="text-xs sm:text-sm ${isOpened ? 'text-white font-medium' : 'text-emerald-100/60 italic'}">
+                  ${isOpened ? s.toc : 'Strate scellée — ouverture en bloc interdite'}
+                </p>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-mono shrink-0 ${isCurrent || isOpened ? 'cursor-pointer text-amber-200' : 'cursor-not-allowed text-slate-400'}">
+                <input
+                  type="checkbox"
+                  data-strate-idx="${idx}"
+                  ${isOpened ? 'checked' : ''}
+                  ${!isCurrent && !isOpened ? 'disabled' : ''}
+                  class="strate-check w-4 h-4 rounded accent-amber-400"
+                />
+                <span>J’accepte expressément l’ouverture de la strate suivante</span>
+              </label>
+            </div>
+          `;
+          nestedStratesList.appendChild(row);
+        });
+
+        nestedStratesList.querySelectorAll('.strate-check').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const idx = Number(e.target.getAttribute('data-strate-idx'));
+            if (e.target.checked && idx === unlockedLevel) {
+              unlockedLevel = idx + 1;
+              renderStrates();
+              if (unlockedLevel === stratesData.length) {
+                showToast('📖 Cœur du 5e écrin atteint : Règlement (UE) 2016/679 intégral dévoilé !');
+              }
+            } else if (!e.target.checked) {
+              unlockedLevel = idx;
+              renderStrates();
+              showToast('↺ Rabat réversible refermé à partir de cette strate.');
+            }
+          });
+        });
       }
 
-      document.getElementById('prevStoryBtn').addEventListener('click', () => {
-        storyIdx = (storyIdx - 1 + stories.length) % stories.length;
-        renderStory();
-      });
-      document.getElementById('nextStoryBtn').addEventListener('click', () => {
-        storyIdx = (storyIdx + 1) % stories.length;
-        renderStory();
+      resealFlapBtn.addEventListener('click', () => {
+        unlockedLevel = 0;
+        renderStrates();
+        showToast('↺ Coffret gigogne intégralement refermé et re-scellé sans altération !');
       });
 
-      /* -------------------------------------------------------------------
-         7. ILLUSION OPTIQUE "LA LOUPE ANTI-GRINCH" (CURSEUR AVANT/APRÈS)
-      ------------------------------------------------------------------- */
+      renderStrates();
+
       const xrayRange = document.getElementById('xrayRange');
       const xrayLeftLayer = document.getElementById('xrayLeftLayer');
       const xrayDivider = document.getElementById('xrayDivider');
@@ -1330,9 +1256,6 @@
       }
       xrayRange.addEventListener('input', updateXray);
 
-      /* -------------------------------------------------------------------
-         8. TIROIR "MA LISTE AU PÈRE NOËL" (MÉMOIRE LOCALE ÉPHÉMÈRE)
-      ------------------------------------------------------------------- */
       let wishlist = [];
       const openWishlistBtn = document.getElementById('openWishlistBtn');
       const closeWishlistBtn = document.getElementById('closeWishlistBtn');
@@ -1435,9 +1358,6 @@
 
       renderWishlist();
 
-      /* -------------------------------------------------------------------
-         9. LIGHTBOX PLEIN ÉCRAN ÉPURÉE (ZÉRO CARTE PRODUIT AU CLIC)
-      ------------------------------------------------------------------- */
       const lightbox = document.getElementById('imageLightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const closeLightboxBtn = document.getElementById('closeLightboxBtn');
@@ -1478,9 +1398,6 @@
         }
       });
 
-      /* -------------------------------------------------------------------
-         10. APPARITION FLUIDE AU DÉFILEMENT
-      ------------------------------------------------------------------- */
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {

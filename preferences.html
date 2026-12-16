@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Édition Noël — Préférences de communication &amp; RGPD — Ludikids SA</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Polices : Fraunces (titres chaleureux d'atelier de jouets) + Inter (lisibilité optimale) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -38,7 +36,6 @@
     };
   </script>
   <style>
-    /* Ciel d'hiver doux vers parchemin chaud pour faire ressortir les flocons */
     body {
       background-color: #FAF8F4;
       background-image:
@@ -47,7 +44,6 @@
         radial-gradient(circle at 90% 12%, rgba(185, 28, 28, 0.05) 0%, transparent 30%);
     }
 
-    /* Ruban sucre d'orge festif discret tout en haut */
     .candy-stripe {
       background: repeating-linear-gradient(
         -45deg,
@@ -62,13 +58,11 @@
       );
     }
 
-    /* Focus clavier accessible */
     input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
       outline: 2px solid #165B33;
       outline-offset: 2px;
     }
 
-    /* Animation douce des ampoules de la guirlande */
     @keyframes twinkle {
       0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
       50% { opacity: 0.42; filter: drop-shadow(0 0 1px currentColor); }
@@ -82,7 +76,6 @@
     .bulb-delay-3 { animation-delay: 1.65s; }
     .bulb-delay-4 { animation-delay: 2.2s; }
 
-    /* Pause propre des animations (utilisateur ou prefers-reduced-motion) */
     body.animations-paused .bulb {
       animation: none !important;
       opacity: 0.85;
@@ -95,12 +88,10 @@
       }
     }
 
-    /* Checkboxes personnalisées aux couleurs sapin */
     input[type="checkbox"].festive-check {
       accent-color: #165B33;
     }
 
-    /* Interrupteur (toggle switch) pour le centre de retrait granulaire */
     .switch-track {
       position: relative;
       width: 2.75rem;
@@ -128,14 +119,12 @@
       transform: translateX(1.25rem);
     }
 
-    /* Ombres douces et chaleureuses sur les cartes */
     .festive-card {
       box-shadow:
         0 1px 2px rgba(15, 41, 30, 0.04),
         0 10px 28px -12px rgba(15, 41, 30, 0.09);
     }
 
-    /* Ciel étoilé dans le hero */
     .hero-stars {
       background-image:
         radial-gradient(1.5px 1.5px at 14% 24%, rgba(254, 243, 199, 0.78), transparent),
@@ -149,25 +138,19 @@
 </head>
 <body class="text-slateDeep font-sans antialiased selection:bg-goldSoft selection:text-pineDeep overflow-x-hidden">
 
-  <!-- Canevas de flocons de neige en arrière-plan (fluide 60fps, non bloquant et désactivable) -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <!-- En-tête festif de l'enseigne -->
   <header class="bg-white/95 backdrop-blur-md border-b border-amber-200/70 sticky top-0 z-30 shadow-sm">
-    <!-- Fin liseré festif de Noël tout en haut -->
     <div class="h-1.5 w-full candy-stripe" aria-hidden="true"></div>
 
     <div class="max-w-[960px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Identité Ludikids SA cliquable vers la Home -->
       <a href="index.html" class="flex items-center gap-3.5 group">
         <div class="relative w-11 h-11 rounded-2xl bg-pineDeep text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
-          <!-- Bonnet de Noël posé sur le coin du logo -->
           <svg class="w-6 h-6 absolute -top-2.5 -right-2 drop-shadow-sm" viewBox="0 0 32 32" fill="none">
             <path d="M5 20C8 9 18 5 26 11C23 13 22 16 22 20H5Z" fill="#B91C1C"/>
             <rect x="3.5" y="18.5" width="20.5" height="4.5" rx="2.25" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
             <circle cx="26.5" cy="11" r="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
           </svg>
-          <!-- Logo cubes de jeu -->
           <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
             <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -183,7 +166,6 @@
         </div>
       </a>
 
-      <!-- Navigation Boutique & Commande Neige -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
         <a
           href="index.html"
@@ -212,7 +194,6 @@
       </div>
     </div>
 
-    <!-- Guirlande lumineuse de Noël sous la barre d'en-tête -->
     <div class="w-full overflow-hidden h-5 -mb-5 pointer-events-none select-none" aria-hidden="true">
       <svg class="w-full h-5 min-w-[720px]" viewBox="0 0 1200 26" preserveAspectRatio="none" fill="none">
         <path d="M0 3 Q 75 18 150 4 T 300 4 T 450 4 T 600 4 T 750 4 T 900 4 T 1050 4 T 1200 4" stroke="#1E3A2F" stroke-width="1.4" opacity="0.55" fill="none"/>
@@ -238,15 +219,12 @@
     </div>
   </header>
 
-  <!-- Conteneur principal centré -->
   <main class="max-w-[900px] mx-auto px-4 sm:px-6 pt-9 pb-10 space-y-7 relative z-10">
 
-    <!-- 1. Hero festif de Noël + Garantie de liberté du consentement -->
     <section class="relative overflow-hidden rounded-3xl bg-pineDeep hero-stars text-white p-6 sm:p-9 shadow-lg border border-emerald-900/60">
       <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-red-600/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Petit rameau de houx décoratif en haut à droite -->
       <svg class="absolute top-4 right-4 w-12 h-12 opacity-85 pointer-events-none hidden sm:block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M32 32C25 22 14 20 8 24C13 30 12 37 16 42C22 39 27 37 32 32Z" fill="#1E7A45"/>
         <path d="M32 32C39 22 50 20 56 24C51 30 52 37 48 42C42 39 37 37 32 32Z" fill="#166534"/>
@@ -272,7 +250,6 @@
           </p>
         </div>
 
-        <!-- Illustration SVG festive (sapin décoré, cadeau doré et étoile) -->
         <div class="hidden md:flex items-center justify-center shrink-0" aria-hidden="true">
           <div class="w-36 h-36 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm flex items-center justify-center p-3">
             <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
@@ -296,7 +273,6 @@
         </div>
       </div>
 
-      <!-- Bandeau garantissant l'absence de contrainte (Liberté du consentement) -->
       <div class="relative mt-6 p-4 rounded-2xl bg-white/10 border border-amber-300/30 backdrop-blur-sm flex items-start gap-3.5" role="note">
         <div class="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
@@ -311,13 +287,10 @@
       </div>
     </section>
 
-    <!-- Zone de notification dynamique (remplace tout usage d'alert()) -->
     <div id="feedbackBanner" class="hidden rounded-2xl p-4 sm:p-5 border text-sm transition-all shadow-sm" role="status" aria-live="polite"></div>
 
-    <!-- Formulaire principal de consentement -->
     <form id="consentForm" novalidate class="space-y-7">
 
-      <!-- 2. Collecte minimisée (Principe de proportionnalité) -->
       <section aria-labelledby="section-coordonnees" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card relative">
         <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
@@ -332,7 +305,6 @@
         </div>
 
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <!-- Champ Adresse e-mail (obligatoire) avec infobulle Cyber-Duck -->
           <div class="relative">
             <div class="flex items-center justify-between mb-1.5">
               <label for="emailInput" class="block text-sm font-semibold text-slateDeep">
@@ -375,7 +347,6 @@
             <p class="mt-1.5 text-xs text-slate-500">Seul champ obligatoire pour horodater et acheminer vos choix.</p>
           </div>
 
-          <!-- Champ Prénom (explicitement facultatif) avec infobulle Cyber-Duck -->
           <div class="relative">
             <div class="flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-2">
@@ -418,7 +389,6 @@
         </div>
       </section>
 
-      <!-- 3. Bloc 2 — Communications de Ludikids SA (actif, décoché par défaut, spécifique & granulaire) -->
       <section aria-labelledby="section-ludikids" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card">
         <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
@@ -434,7 +404,6 @@
 
         <div class="mt-6 space-y-5">
 
-          <!-- Option 2A : Catalogues saisonniers + sous-cases granulaires -->
           <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
             <label for="optCatalogues" class="flex items-start gap-3.5 cursor-pointer select-none">
               <input
@@ -453,7 +422,6 @@
               </div>
             </label>
 
-            <!-- Sous-cases granulaires pour Pâques, Saint-Nicolas et Noël -->
             <div class="mt-4 pl-0 sm:pl-9 pt-3.5 border-t border-slate-200/80">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">Sélection granulaire par fête :</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -502,7 +470,6 @@
             </div>
           </div>
 
-          <!-- Option 2B : Actions promotionnelles en magasin -->
           <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
             <label for="optPromos" class="flex items-start gap-3.5 cursor-pointer select-none">
               <input
@@ -522,7 +489,6 @@
             </label>
           </div>
 
-          <!-- Option 2C : Enquêtes de satisfaction -->
           <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
             <label for="optEnquetes" class="flex items-start gap-3.5 cursor-pointer select-none">
               <input
@@ -545,7 +511,6 @@
         </div>
       </section>
 
-      <!-- 4. Bloc 3 — Nouveautés de nos partenaires commerciaux (dissociées et nominatives) -->
       <section aria-labelledby="section-partenaires" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card">
         <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
@@ -562,13 +527,11 @@
           </span>
         </div>
 
-        <!-- Engagement clair de non-vente des données -->
         <div class="mt-4 p-3.5 rounded-xl bg-pineLight/65 border border-emerald-200/80 text-xs sm:text-sm text-pineDeep">
           <strong class="font-semibold">Engagement de confiance :</strong> Ludikids SA ne vend ni ne loue jamais votre adresse e-mail. Les actualités ci-dessous ne concernent que les marques que vous cochez explicitement.
         </div>
 
         <div class="mt-5 space-y-4">
-          <!-- Case dédiée LEGO® -->
           <div class="rounded-2xl border border-amber-200/90 p-4 sm:p-5 bg-goldSoft/40 hover:border-gold/70 transition-colors">
             <label for="optLego" class="flex items-start gap-3.5 cursor-pointer select-none">
               <input
@@ -588,7 +551,6 @@
             </label>
           </div>
 
-          <!-- Case dédiée aux autres partenaires fabricants nommément désignés + sélection granulaire par marque -->
           <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-snow/80 hover:border-pine/40 transition-colors">
             <label for="optAutresPartenaires" class="flex items-start gap-3.5 cursor-pointer select-none">
               <input
@@ -607,7 +569,6 @@
               </div>
             </label>
 
-            <!-- Accordéon interactif listant nominativement et granulairement les 4 partenaires -->
             <div class="mt-3 pl-0 sm:pl-9">
               <button
                 type="button"
@@ -648,7 +609,6 @@
         </div>
       </section>
 
-      <!-- 5. Bloc 4 — Séparation d'avec les Conditions Générales (Exemple Sainsbury's) -->
       <section aria-labelledby="section-cgv" class="bg-parchment/90 rounded-2xl border border-stone-300/80 p-6 sm:p-7">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -660,7 +620,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
-          Le RGPD interdit de grouper l’acceptation des conditions générales avec les envois publicitaires. Cochez ci-dessous uniquement si vous souhaitez simuler la création d’un compte client en parallèle :
+          L’acceptation des conditions générales n’est jamais groupée avec les envois publicitaires. Cochez ci-dessous uniquement si vous souhaitez créer un compte client en parallèle :
         </p>
 
         <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-sm">
@@ -678,7 +638,6 @@
         </div>
       </section>
 
-      <!-- Barre d'action du formulaire -->
       <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 festive-card flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left space-y-1">
           <p id="liveSelectionSummary" class="text-xs sm:text-sm font-semibold text-pineDeep">
@@ -710,13 +669,12 @@
       </div>
     </form>
 
-    <!-- 6. Démonstration interactive après validation (Preuve du consentement & Retrait granulaire) -->
     <section id="postValidationSection" class="hidden space-y-6 pt-2" aria-labelledby="title-post-validation">
       <div class="border-t-2 border-dashed border-amber-300/80 pt-8">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-pine">Démonstration interactive RGPD</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-pine">Votre espace de gestion en direct</span>
             </div>
             <h2 id="title-post-validation" class="font-display text-2xl font-bold text-pineDeep mt-0.5">
               Preuve horodatée &amp; Centre de retrait granulaire
@@ -726,7 +684,6 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-          <!-- Module A : Journal de preuve du consentement (Démontrabilité RGPD - art. 7.1) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 festive-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -742,7 +699,6 @@
                 Ludikids SA conserve une trace probatoire horodatée démontrant précisément à quelles finalités vous avez consenti (ou non) et chaque modification ultérieure.
               </p>
 
-              <!-- Métadonnées horodatées -->
               <dl class="mt-4 bg-snow rounded-xl p-3.5 border border-slate-200/80 text-xs space-y-1.5 font-mono">
                 <div class="flex justify-between gap-2">
                   <dt class="text-slate-500">ID Preuve :</dt>
@@ -766,25 +722,21 @@
                 </div>
               </dl>
 
-              <!-- Statut détaillé de chaque finalité -->
               <div class="mt-4">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">État enregistré par finalité :</h4>
                 <ul id="proofStatusList" class="space-y-1.5 text-xs">
-                  <!-- Rempli dynamiquement -->
                 </ul>
               </div>
 
-              <!-- Historique chronologique des événements probatoires -->
               <div class="mt-4 pt-3 border-t border-slate-100">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Historique horodaté (piste d’audit) :</h4>
                 <ul id="auditLogList" class="space-y-1 text-[11px] font-mono text-slate-600 max-h-28 overflow-y-auto pr-1">
-                  <!-- Rempli dynamiquement -->
                 </ul>
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <p class="text-[11px] text-slate-400">Principe d’accountability (Art. 5.2 &amp; 7.1)</p>
+              <p class="text-[11px] text-slate-400">Reçu horodaté de vos préférences</p>
               <button
                 type="button"
                 id="downloadProofBtn"
@@ -798,7 +750,6 @@
             </div>
           </div>
 
-          <!-- Module B : Centre de gestion et de retrait granulaire (Modèles Spotify / The Daily Sip / The Guardian) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 festive-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -814,7 +765,6 @@
                 Le retrait est aussi simple que l’inscription. Vous pouvez moduler la fréquence ou désactiver une seule rubrique, sans être contraint au « tout ou rien ».
               </p>
 
-              <!-- Option de contact modéré (modèle The Daily Sip / Spotify) -->
               <fieldset class="mt-4 p-3.5 rounded-xl bg-goldSoft/65 border border-amber-200/90">
                 <legend class="text-xs font-bold text-pineDeep px-1">Contact modéré : choisissez votre rythme</legend>
                 <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -833,18 +783,15 @@
                 </div>
               </fieldset>
 
-              <!-- Interrupteurs rapides par rubrique -->
               <div class="mt-4">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                   Retrait ciblé par rubrique (effet immédiat) :
                 </p>
                 <div id="granularTogglesList" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
-                  <!-- Rempli dynamiquement -->
                 </div>
               </div>
             </div>
 
-            <!-- Bouton rouge bien visible de désinscription totale en un clic (modèle The Guardian) -->
             <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
               <button
                 type="button"
@@ -857,7 +804,6 @@
                 <span>Tout désinscrire en un clic (retrait total immédiat)</span>
               </button>
 
-              <!-- Enquête facultative APRÈS désinscription (n'entrave jamais le retrait, inspiré The Guardian / The Daily Sip) -->
               <div id="postUnsubscribeReasonBox" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
                 <p class="font-semibold text-slateDeep">Votre désinscription est déjà effective. Souhaitez-vous (facultatif) nous indiquer la raison ?</p>
                 <div class="flex flex-wrap gap-1.5">
@@ -874,7 +820,6 @@
       </div>
     </section>
 
-    <!-- 7. Encart synthétique d'information éclairée (Modèles LinkedIn + Renault / L'Oréal + France Télévisions) -->
     <section aria-labelledby="section-en-bref" class="bg-pineDeep text-emerald-50 rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-900">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-800/80">
         <div class="flex items-center gap-3">
@@ -891,7 +836,6 @@
         </div>
       </div>
 
-      <!-- Vue synthétique en 2 colonnes façon LinkedIn (Détail à gauche | En une phrase à droite) -->
       <div class="mt-5 divide-y divide-emerald-800/70 rounded-2xl bg-white/[0.04] border border-emerald-800/70 overflow-hidden text-xs sm:text-sm">
         <div class="hidden md:grid md:grid-cols-12 bg-white/[0.05] px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
           <div class="col-span-7">Information détaillée</div>
@@ -947,7 +891,6 @@
         </div>
       </div>
 
-      <!-- Mini Questions-Réponses accessibles (modèles Renault / L'Oréal) -->
       <div class="mt-5 space-y-2.5">
         <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Questions fréquentes (langage clair)</p>
 
@@ -975,7 +918,6 @@
 
   </main>
 
-  <!-- Silhouette enneigée de sapins de Noël au-dessus du pied de page -->
   <div class="w-full overflow-hidden pointer-events-none select-none mt-4 relative z-10" aria-hidden="true">
     <svg class="w-full h-14 sm:h-20 block" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none">
       <path d="M0 90V58C180 35 360 72 560 54C780 34 980 74 1200 50C1310 38 1390 48 1440 54V90H0Z" fill="#0F291E" fill-opacity="0.12"/>
@@ -995,25 +937,20 @@
 
   <footer class="bg-parchment/85 border-t border-stone-200/80 py-6 px-4 text-center text-xs text-slate-500 relative z-10">
     <div class="max-w-[900px] mx-auto space-y-2">
-      <p class="font-medium text-pineDeep">❄️ Joyeuses fêtes de fin d’année de toute l’équipe Ludikids SA (Liège) ❄️</p>
-      <p>Formulaire pédagogique conçu dans le cadre du cours « Aspects organisationnels, juridiques et éthiques — La protection des données (RGPD) » — HELMo.</p>
+      <p class="font-medium text-pineDeep">❄️ Joyeuses fêtes de fin d’année de toute l’équipe Ludikids SA • Rue Saint-Paul 42, 4000 Liège ❄️</p>
       <p class="pt-1 font-semibold text-pineDeep">
         <a href="index.html" class="underline underline-offset-4 hover:text-berry">← Retour à la Boutique de Noël &amp; au Cadeau Phare (Le RGPD dès 4 ans)</a>
       </p>
     </div>
   </footer>
 
-  <!-- Logique interactive : Flocons de neige, Compte à rebours Noël, Formulaire RGPD, Preuve & Retrait granulaire -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* =====================================================================
-         1. AMBIANCE DE NOËL : COMPTE À REBOURS & NEIGE CANVAS 60 FPS
-      ===================================================================== */
       const countdownEl = document.getElementById('christmasCountdown');
       (function updateChristmasCountdown() {
         const now = new Date();
         const year = now.getFullYear();
-        const christmas = new Date(year, 11, 25); // 25 décembre
+        const christmas = new Date(year, 11, 25);
         const startOfToday = new Date(year, now.getMonth(), now.getDate());
         const diffDays = Math.round((christmas - startOfToday) / (1000 * 60 * 60 * 24));
 
@@ -1028,7 +965,6 @@
         }
       })();
 
-      // Flocons de neige visibles sur fond clair ET foncé + étincelles festives à la validation
       const canvas = document.getElementById('snowCanvas');
       const ctx = canvas.getContext('2d');
       const toggleSnowBtn = document.getElementById('toggleSnowBtn');
@@ -1088,7 +1024,6 @@
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
-        // Double trait bleu glacé + cœur blanc pour rester bien lisible sur fond clair et foncé
         ctx.strokeStyle = `rgba(115, 168, 210, ${opacity * 0.85})`;
         ctx.lineWidth = 1.4;
         for (let i = 0; i < 3; i++) {
@@ -1139,7 +1074,6 @@
           }
         }
 
-        // Étincelles festives éphémères à la validation
         for (let i = sparkles.length - 1; i >= 0; i--) {
           const s = sparkles[i];
           s.x += s.vx;
@@ -1188,9 +1122,6 @@
         applySnowState();
       });
 
-      /* =====================================================================
-         2. LOGIQUE DU FORMULAIRE RGPD, PREUVE HORODATÉE & RETRAIT GRANULAIRE
-      ===================================================================== */
       const form = document.getElementById('consentForm');
       const emailInput = document.getElementById('emailInput');
       const firstNameInput = document.getElementById('firstNameInput');
@@ -1199,7 +1130,6 @@
       const liveSelectionSummary = document.getElementById('liveSelectionSummary');
       const resetFormBtn = document.getElementById('resetFormBtn');
 
-      // Cases principales & sous-cases granulaires
       const optCatalogues = document.getElementById('optCatalogues');
       const subCatalogues = Array.from(document.querySelectorAll('.sub-catalogue'));
       const optPromos = document.getElementById('optPromos');
@@ -1209,13 +1139,11 @@
       const subPartners = Array.from(document.querySelectorAll('.sub-partner'));
       const optCgv = document.getElementById('optCgv');
 
-      // Accordéon partenaires
       const partnersBtn = document.getElementById('partnersAccordionBtn');
       const partnersPanel = document.getElementById('partnersListPanel');
       const partnersChevron = document.getElementById('partnersChevron');
       const partnersLabel = document.getElementById('partnersAccordionLabel');
 
-      // Post-validation
       const postSection = document.getElementById('postValidationSection');
       const proofIdEl = document.getElementById('proofId');
       const proofTimestampEl = document.getElementById('proofTimestamp');
@@ -1230,11 +1158,9 @@
       const postUnsubscribeReasonBox = document.getElementById('postUnsubscribeReasonBox');
       const reasonThanks = document.getElementById('reasonThanks');
 
-      // État applicatif
       let currentProofId = null;
       let auditHistory = [];
 
-      // Finalités granulaires suivies dans la preuve et le centre de retrait
       const consentItems = [
         { id: 'subPaques', label: 'Catalogue de Pâques (Ludikids SA)', group: 'Catalogues' },
         { id: 'subSaintNicolas', label: 'Catalogue de Saint-Nicolas (Ludikids SA)', group: 'Catalogues' },
@@ -1257,7 +1183,6 @@
           .replace(/'/g, '&#39;');
       }
 
-      // 2.1 Infobulles interactives façon Cyber-Duck (clic + Échap + clic extérieur)
       const tooltipTriggers = Array.from(document.querySelectorAll('.tooltip-trigger'));
       function closeAllTooltips() {
         tooltipTriggers.forEach(btn => {
@@ -1290,7 +1215,6 @@
         if (e.key === 'Escape') closeAllTooltips();
       });
 
-      // 2.2 Accordéon partenaires
       partnersBtn.addEventListener('click', () => {
         const willShow = partnersPanel.classList.contains('hidden');
         partnersPanel.classList.toggle('hidden', !willShow);
@@ -1301,7 +1225,6 @@
           : 'Afficher & choisir individuellement parmi les 4 partenaires nommés';
       });
 
-      // 2.3 Synchronisation générique parent / enfants (Catalogues & Autres Partenaires)
       function bindParentChildGroup(parentCheckbox, childCheckboxes) {
         parentCheckbox.addEventListener('change', () => {
           const checked = parentCheckbox.checked;
@@ -1345,7 +1268,6 @@
         }
       }
 
-      // Réinitialisation complète du formulaire
       resetFormBtn.addEventListener('click', () => {
         form.reset();
         optCatalogues.indeterminate = false;
@@ -1356,7 +1278,6 @@
         showBanner('warning', 'Formulaire réinitialisé', 'Toutes les cases ont été remises à zéro (décochées par défaut).');
       });
 
-      // Bandeau de message accessible
       function showBanner(type, title, message) {
         feedbackBanner.classList.remove(
           'hidden',
@@ -1410,7 +1331,6 @@
         return 'Standard (selon les rubriques actives)';
       }
 
-      // Mise à jour du journal de preuve et du centre de retrait granulaire
       function refreshPostValidationModules(actionLabel = 'Validation formulaire') {
         const emailVal = emailInput.value.trim();
         const firstNameVal = firstNameInput.value.trim();
@@ -1424,7 +1344,6 @@
         proofIdentityEl.textContent = firstNameVal ? `${firstNameVal} <${emailVal}>` : emailVal;
         proofFrequencyEl.textContent = getSelectedFreqLabel();
 
-        // Liste de statuts dans le journal de preuve
         proofStatusList.innerHTML = '';
         consentItems.forEach(item => {
           const isActive = Boolean(document.getElementById(item.id)?.checked);
@@ -1443,7 +1362,6 @@
           proofStatusList.appendChild(li);
         });
 
-        // Séparation contractuelle des CGV dans le journal
         const cgvLi = document.createElement('li');
         cgvLi.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-parchment/70 border border-stone-200 mt-2';
         cgvLi.innerHTML = `
@@ -1454,7 +1372,6 @@
         `;
         proofStatusList.appendChild(cgvLi);
 
-        // Piste d'audit chronologique
         auditLogList.innerHTML = '';
         auditHistory.forEach(entry => {
           const row = document.createElement('li');
@@ -1463,7 +1380,6 @@
           auditLogList.appendChild(row);
         });
 
-        // Interrupteurs animés du centre de retrait granulaire
         granularTogglesList.innerHTML = '';
         consentItems.forEach(item => {
           const isChecked = Boolean(document.getElementById(item.id)?.checked);
@@ -1486,7 +1402,6 @@
           granularTogglesList.appendChild(row);
         });
 
-        // Liaison bidirectionnelle
         document.querySelectorAll('.granular-switch').forEach(sw => {
           sw.addEventListener('change', (e) => {
             const targetId = e.target.getAttribute('data-target-id');
@@ -1510,7 +1425,6 @@
         });
       }
 
-      // 2.4 Validation du formulaire principal
       form.addEventListener('submit', (e) => {
         e.preventDefault();
 
@@ -1565,7 +1479,6 @@
         }
       });
 
-      // 2.5 Rythme de contact modéré
       freqRadios.forEach(radio => {
         radio.addEventListener('change', () => {
           if (!postSection.classList.contains('hidden')) {
@@ -1579,7 +1492,6 @@
         });
       });
 
-      // 2.6 Retrait total en un clic (modèle The Guardian)
       unsubscribeAllBtn.addEventListener('click', () => {
         optCatalogues.checked = false;
         optCatalogues.indeterminate = false;
@@ -1607,7 +1519,6 @@
         );
       });
 
-      // Retour facultatif après désinscription (non bloquant)
       document.querySelectorAll('.reason-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('.reason-chip').forEach(c => {
@@ -1621,7 +1532,6 @@
         });
       });
 
-      // 2.7 Téléchargement du reçu probatoire en JSON (Accountability Art. 7.1)
       downloadProofBtn.addEventListener('click', () => {
         if (!currentProofId) return;
         const payload = {
