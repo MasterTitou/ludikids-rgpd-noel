@@ -28,7 +28,6 @@ Concevoir un formulaire de consentement conforme au RGPD pour une entreprise de 
 
 - Chute de flocons de neige sur `<canvas>` 60 FPS (désactivable via le bouton **Neige : ON / OFF** et respectueux de `prefers-reduced-motion`).
 - Guirlande lumineuse animée, ruban festif, bonnet de Noël sur le logo, illustration sapin/cadeau, houx et compte à rebours dynamique jusqu’au 25 décembre.
-- **Bouton « Repères cours RGPD »** dans l’en-tête pour afficher les références exactes aux slides et exemples du cours lors d’une présentation.
 
 ## Aperçu local
 

@@ -128,14 +128,6 @@
       transform: translateX(1.25rem);
     }
 
-    /* Badges pédagogiques (affichés uniquement en Mode Présentation RGPD) */
-    .rgpd-tag {
-      display: none;
-    }
-    body.rgpd-guide-on .rgpd-tag {
-      display: inline-flex;
-    }
-
     /* Ombres douces et chaleureuses sur les cartes */
     .festive-card {
       box-shadow:
@@ -194,7 +186,7 @@
         </div>
       </div>
 
-      <!-- Commandes : Neige, Mode Repères Cours RGPD, Badge conformité -->
+      <!-- Commande Neige -->
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -206,24 +198,6 @@
           <span aria-hidden="true">❄️</span>
           <span id="snowBtnLabel">Neige : ON</span>
         </button>
-
-        <button
-          type="button"
-          id="toggleGuideBtn"
-          aria-pressed="false"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-goldSoft hover:bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-semibold transition-colors cursor-pointer"
-          title="Afficher les repères juridiques du cours HELMo sur chaque section"
-        >
-          <span aria-hidden="true">🎓</span>
-          <span id="guideBtnLabel">Repères cours RGPD</span>
-        </button>
-
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pineLight border border-emerald-200 text-pine text-xs font-semibold">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          <span>RGPD (UE 2016/679)</span>
-        </div>
       </div>
     </div>
 
@@ -275,9 +249,6 @@
           <div class="flex flex-wrap items-center gap-2">
             <span id="christmasCountdown" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-berry/95 border border-red-400/40 text-amber-100 text-xs font-semibold shadow-sm">
               🎄 Magie de Noël chez Ludikids
-            </span>
-            <span class="rgpd-tag items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold">
-              Liberté du consentement (Ex. Walmart — Slide 18)
             </span>
           </div>
 
@@ -347,9 +318,6 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-berryLight text-berry font-bold text-sm inline-flex items-center justify-center">1</span>
               <h2 id="section-coordonnees" class="font-display text-xl font-bold text-pineDeep">Vos coordonnées d’envoi</h2>
-              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
-                Proportionnalité (Slide 3) &amp; Infobulles Cyber-Duck (Slide 13)
-              </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
               Nous collectons uniquement le strict nécessaire : pas d’adresse postale, pas de numéro de téléphone, pas d’âge de vos enfants ni de coordonnées de vos proches.
@@ -454,9 +422,6 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-pineLight text-pine font-bold text-sm inline-flex items-center justify-center">2</span>
               <h2 id="section-ludikids" class="font-display text-xl font-bold text-pineDeep">Communications de Ludikids SA</h2>
-              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
-                Actif &amp; univoque (Slide 6) + Spécifique &amp; granulaire (Slides 14, 17)
-              </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
               Toutes les cases sont décochées par défaut (« qui ne dit mot ne consent pas »). Cochez uniquement ce qui vous intéresse.
@@ -587,9 +552,6 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-goldSoft text-gold font-bold text-sm inline-flex items-center justify-center">3</span>
               <h2 id="section-partenaires" class="font-display text-xl font-bold text-pineDeep">Nouveautés de nos partenaires commerciaux</h2>
-              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
-                Dissociation entreprise / partenaires nommés (Ex. DigitaWeb — Slide 16)
-              </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
               Ces autorisations sont strictement séparées des envois de Ludikids SA et portent uniquement sur des fabricants nommément identifiés.
@@ -694,9 +656,6 @@
             <h2 id="section-cgv" class="font-display text-lg font-bold text-pineDeep">
               Cadre contractuel (distinct du marketing)
             </h2>
-            <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
-              Séparation CGV / Marketing (Ex. Sainsbury’s — Slide 15)
-            </span>
           </div>
           <span class="text-xs font-medium text-slate-600 bg-white border border-stone-200 px-2.5 py-1 rounded-full">
             Base contractuelle (Art. 6.1.b)
@@ -761,9 +720,6 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-pine">Démonstration interactive RGPD</span>
-              <span class="rgpd-tag items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">
-                Preuve (Slide 5) + Retrait facile &amp; granulaire (Ex. The Guardian / Spotify / Daily Sip — Slides 19-20)
-              </span>
             </div>
             <h2 id="title-post-validation" class="font-display text-2xl font-bold text-pineDeep mt-0.5">
               Preuve horodatée &amp; Centre de retrait granulaire
@@ -939,9 +895,6 @@
             <h2 id="section-en-bref" class="font-display text-xl sm:text-2xl font-bold text-white">
               En bref : comment protégeons-nous vos données ?
             </h2>
-            <span class="rgpd-tag mt-1 items-center px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-semibold">
-              Consentement éclairé : Synthèse LinkedIn (Slide 11) + Mentions obligatoires (Slide 12) + Q&amp;R Renault/L’Oréal (Slides 7-9)
-            </span>
           </div>
         </div>
         <span class="text-xs font-semibold text-amber-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
@@ -1241,15 +1194,6 @@
       toggleSnowBtn.addEventListener('click', () => {
         snowEnabled = !snowEnabled;
         applySnowState();
-      });
-
-      // Bouton Mode Présentation RGPD (affiche/masque les repères des slides du cours HELMo)
-      const toggleGuideBtn = document.getElementById('toggleGuideBtn');
-      const guideBtnLabel = document.getElementById('guideBtnLabel');
-      toggleGuideBtn.addEventListener('click', () => {
-        const isActive = document.body.classList.toggle('rgpd-guide-on');
-        toggleGuideBtn.setAttribute('aria-pressed', String(isActive));
-        guideBtnLabel.textContent = isActive ? 'Repères RGPD : ON' : 'Repères cours RGPD';
       });
 
       /* =====================================================================
