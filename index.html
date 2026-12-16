@@ -157,8 +157,8 @@
 </head>
 <body class="text-slateDeep font-sans antialiased selection:bg-goldSoft selection:text-pineDeep overflow-x-hidden">
 
-  <!-- Canevas de flocons de neige (fluide 60fps, non bloquant et désactivable) -->
-  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
+  <!-- Canevas de flocons de neige en arrière-plan (fluide 60fps, non bloquant et désactivable) -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
   <!-- En-tête festif de l'enseigne -->
   <header class="bg-white/95 backdrop-blur-md border-b border-amber-200/70 sticky top-0 z-30 shadow-sm">
@@ -1034,7 +1034,7 @@
   </main>
 
   <!-- Silhouette enneigée de sapins de Noël au-dessus du pied de page -->
-  <div class="w-full overflow-hidden pointer-events-none select-none mt-4" aria-hidden="true">
+  <div class="w-full overflow-hidden pointer-events-none select-none mt-4 relative z-10" aria-hidden="true">
     <svg class="w-full h-14 sm:h-20 block" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none">
       <path d="M0 90V58C180 35 360 72 560 54C780 34 980 74 1200 50C1310 38 1390 48 1440 54V90H0Z" fill="#0F291E" fill-opacity="0.12"/>
       <g fill="#0F291E" fill-opacity="0.22">
