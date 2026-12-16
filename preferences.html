@@ -387,6 +387,32 @@
             <p class="mt-1.5 text-xs text-slate-500">Laissez vide si vous préférez un accueil neutre.</p>
           </div>
         </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <div id="age13Box" class="rounded-xl border border-slate-200 bg-snow p-4 transition-colors">
+            <label for="optAge13" class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="optAge13"
+                name="age_13_minimum"
+                required
+                class="festive-check mt-0.5 w-5 h-5 rounded border-slate-300 cursor-pointer shrink-0"
+              />
+              <div class="space-y-1">
+                <span class="block text-xs sm:text-sm font-semibold text-slateDeep leading-snug">
+                  Je certifie être âgé(e) d’au moins 13 ans <span class="text-berry font-bold" aria-hidden="true">*</span>
+                  <span class="sr-only">(obligatoire)</span>
+                </span>
+                <span class="block text-xs text-slate-500 leading-relaxed">
+                  Aucune date de naissance n’est collectée (minimisation). Cette attestation technique vérifie votre capacité à consentir seul au sens de l’article 8 du RGPD et de la loi belge du 30 juillet 2018, indépendamment des choix marketing ci-dessous.
+                </span>
+              </div>
+            </label>
+            <p id="age13Error" class="hidden mt-2 pl-8 text-xs font-medium text-berry" role="alert">
+              Veuillez cocher cette attestation certifiant que vous avez au moins 13 ans.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="section-ludikids" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 festive-card">
@@ -1137,6 +1163,9 @@
       const optAutresPartenaires = document.getElementById('optAutresPartenaires');
       const subPartners = Array.from(document.querySelectorAll('.sub-partner'));
       const optCgv = document.getElementById('optCgv');
+      const optAge13 = document.getElementById('optAge13');
+      const age13Box = document.getElementById('age13Box');
+      const age13Error = document.getElementById('age13Error');
 
       const partnersBtn = document.getElementById('partnersAccordionBtn');
       const partnersPanel = document.getElementById('partnersListPanel');
@@ -1273,6 +1302,8 @@
         optAutresPartenaires.indeterminate = false;
         emailError.classList.add('hidden');
         emailInput.classList.remove('border-berry', 'bg-berryLight/50');
+        age13Error.classList.add('hidden');
+        age13Box.classList.remove('border-berry', 'bg-berryLight/50');
         updateLiveSummary();
         showBanner('warning', 'Formulaire réinitialisé', 'Toutes les cases ont été remises à zéro (décochées par défaut).');
       });
@@ -1361,6 +1392,16 @@
           proofStatusList.appendChild(li);
         });
 
+        const ageLi = document.createElement('li');
+        ageLi.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-parchment/70 border border-stone-200 mt-2';
+        ageLi.innerHTML = `
+          <span class="text-slate-600 italic truncate">Majorité numérique (Art. 8 RGPD • Loi BE 30/07/2018)</span>
+          <span class="shrink-0 font-semibold px-2 py-0.5 rounded text-[10px] bg-pineLight border border-emerald-200 text-pine">
+            ${optAge13.checked ? 'CERTIFIÉE (≥ 13 ANS)' : 'NON CERTIFIÉE'}
+          </span>
+        `;
+        proofStatusList.appendChild(ageLi);
+
         const cgvLi = document.createElement('li');
         cgvLi.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-parchment/70 border border-stone-200 mt-2';
         cgvLi.innerHTML = `
@@ -1445,6 +1486,21 @@
         emailError.classList.add('hidden');
         emailInput.classList.remove('border-berry', 'bg-berryLight/50');
 
+        if (!optAge13.checked) {
+          age13Error.classList.remove('hidden');
+          age13Box.classList.add('border-berry', 'bg-berryLight/50');
+          optAge13.focus();
+          showBanner(
+            'error',
+            'Attestation d’âge requise (Art. 8 RGPD)',
+            'Veuillez certifier être âgé(e) d’au moins 13 ans avant de valider votre formulaire.'
+          );
+          return;
+        }
+
+        age13Error.classList.add('hidden');
+        age13Box.classList.remove('border-berry', 'bg-berryLight/50');
+
         currentProofId = generateProofId();
         auditHistory = [];
         postUnsubscribeReasonBox.classList.add('hidden');
@@ -1475,6 +1531,13 @@
         if (!emailError.classList.contains('hidden')) {
           emailError.classList.add('hidden');
           emailInput.classList.remove('border-berry', 'bg-berryLight/50');
+        }
+      });
+
+      optAge13.addEventListener('change', () => {
+        if (optAge13.checked) {
+          age13Error.classList.add('hidden');
+          age13Box.classList.remove('border-berry', 'bg-berryLight/50');
         }
       });
 
@@ -1542,6 +1605,7 @@
             prenom: firstNameInput.value.trim() || null
           },
           base_legale_marketing: 'Consentement explicite (Art. 6.1.a RGPD)',
+          majorite_numerique_13_ans: optAge13.checked ? 'CERTIFIEE_AU_MOINS_13_ANS' : 'NON_CERTIFIEE',
           rythme_contact: getSelectedFreqLabel(),
           finalites: consentItems.map(item => ({
             id: item.id,
