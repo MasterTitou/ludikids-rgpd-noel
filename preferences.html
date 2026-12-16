@@ -666,7 +666,7 @@
       <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 festive-card flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left space-y-1">
           <p id="liveSelectionSummary" class="text-xs sm:text-sm font-semibold text-pineDeep">
-            0 rubrique marketing sélectionnée — vous pouvez tout de même enregistrer votre choix.
+            0 rubrique marketing sélectionnée ; vous pouvez tout de même enregistrer votre choix.
           </p>
           <p class="text-xs text-slate-500">
             Aucun envoi ne sera déclenché sans case explicitement cochée.
@@ -1290,7 +1290,7 @@
       function updateLiveSummary() {
         const count = consentItems.filter(item => document.getElementById(item.id)?.checked).length;
         if (count === 0) {
-          liveSelectionSummary.textContent = '0 rubrique marketing sélectionnée — vous pouvez tout de même enregistrer votre choix.';
+          liveSelectionSummary.textContent = '0 rubrique marketing sélectionnée ; vous pouvez tout de même enregistrer votre choix.';
         } else {
           liveSelectionSummary.textContent = `${count} rubrique${count > 1 ? 's' : ''} sélectionnée${count > 1 ? 's' : ''} sur ${consentItems.length} disponibles.`;
         }
